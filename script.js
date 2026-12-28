@@ -1,10 +1,11 @@
 // Attend que le DOM soit entièrement chargé pour exécuter le script
 document.addEventListener("DOMContentLoaded", function () {
-  const tg = window.Telegram.WebApp;
-  tg.ready();
-  tg.expand();
-  tg.setHeaderColor("#102e18");
-  tg.setBackgroundColor("#06170b");
+  const tg = window.Telegram?.WebApp;
+  const theme = getComputedStyle(document.documentElement);
+  tg?.ready();
+  tg?.expand();
+  tg?.setHeaderColor?.(theme.getPropertyValue("--secondary-bg-color").trim());
+  tg?.setBackgroundColor?.(theme.getPropertyValue("--background-color").trim());
 
   function salePrice(tarif) {
     return Number.isFinite(tarif.oldPrice) && tarif.oldPrice > tarif.price;
@@ -21,30 +22,33 @@ document.addEventListener("DOMContentLoaded", function () {
     return priceMarkup(offer || tarifs[0], true);
   }
 
+  // Le nom reste visible si un média manque pendant le chargement.
+  function showInitials(logo) {
+    const initials = document.createElement("span");
+    initials.className = "logo-initials " + logo.className;
+    initials.textContent = "JF";
+    initials.setAttribute("aria-hidden", "true");
+    logo.replaceWith(initials);
+  }
+  document.querySelectorAll(".home-logo, .loader-box img, .contact-logo").forEach(logo => {
+    if (logo.complete && !logo.naturalWidth) showInitials(logo);
+    else logo.addEventListener("error", () => showInitials(logo), { once: true });
+  });
+
   const progressBar = document.getElementById("myBar");
   const loader = document.getElementById("page-loader");
 
-  // 1. On lance l'animation de la barre après un tout petit délai
+  // L'accueil se prépare derrière le chargement. Une seule ouverture par lancement.
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (progressBar) requestAnimationFrame(() => { progressBar.style.width = "100%"; });
   setTimeout(() => {
-    if (progressBar) {
-      progressBar.style.width = "100%";
-    }
-  }, 100);
-
-  // 2. On attend la fin de l'animation (2.5 secondes ici) pour cacher le loader
-  setTimeout(() => {
-    if (loader) {
-      loader.style.opacity = "0"; // Effet de fondu
-      loader.style.transition = "opacity 0.5s ease";
-
-      setTimeout(() => {
-        loader.style.display = "none";
-        loader.classList.remove("active");
-        const gift = document.getElementById("gift");
-        if (gift && !gift.open) gift.showModal();
-      }, 500); // Attend la fin du fondu
-    }
-  }, 2600); // 2600ms = 2.5s d'animation + 0.1s de délai
+    if (loader) loader.style.opacity = "0";
+    setTimeout(() => {
+      loader?.classList.remove("active");
+      const gift = document.getElementById("gift");
+      if (gift && !gift.open) gift.showModal();
+    }, reducedMotion ? 0 : 400);
+  }, reducedMotion ? 1600 : 2600);
 
   // --- CONFIGURATION DES LIENS DE CONTACT ---
   const contactLinks = [
@@ -193,7 +197,7 @@ document.addEventListener("DOMContentLoaded", function () {
       image: "CategDouble.png", // Ton image de catégorie Weed
 
       products: [
-        {
+       /*  {
           id: "Slapz 💥⛽️",
           flag: "🇲🇦",
           name: "Slapz 💥⛽️",
@@ -226,7 +230,7 @@ document.addEventListener("DOMContentLoaded", function () {
             { weight: "10G", oldPrice: 150, price: 110 },
             { weight: "20G", price: 250.0 },
           ],
-        },
+        }, */
         {
           id: "Olive Double Static 🫒",
           flag: "🇲🇦",
@@ -636,7 +640,7 @@ document.addEventListener("DOMContentLoaded", function () {
         },
       ],
     },
-     {
+    {
       id: "EXTRA",
       name: "EXTRA 🔞",
       type: "EXTRA",
@@ -884,9 +888,8 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   // --- SÉLECTEURS D'ÉLÉMENTS DU DOM ---
-  const pages = document.querySelectorAll(".page");
+  const pages = document.querySelectorAll(".page:not(#page-loader)");
   const productListContainer = document.getElementById("product-list");
-  const loaderPage = document.getElementById("page-loader");
 
   const filterContainer = document.querySelector(".filters");
 
@@ -1001,24 +1004,6 @@ document.addEventListener("DOMContentLoaded", function () {
       const backButton = document.createElement("button");
       backButton.className = "back-to-categories-btn"; // CLASSE IMPORTANTE
       backButton.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg> ${category.name}`;
-      backButton.style.cssText = `
-            border: none;
-            color: rgb(201 156 66);
-    padding: 40px;
-    font-weight: 700;
-    cursor: pointer;
-    gap: 10px;
-    box-sizing: border-box;
-    margin-top: 3vh;
-    font-family: Copperplate;
-    height: 7vh;
-    font-size: 1.8vh;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: linear-gradient(194deg, rgb(110 69 20), rgba(0, 0, 0, 0.31));
-            border-radius: 10px;`;
 
       filterContainer.prepend(backButton);
     } else if (currentView === "simple_products") {
@@ -1042,24 +1027,6 @@ document.addEventListener("DOMContentLoaded", function () {
       backButton.className = "back-to-categories-btn";
       backButton.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg> ${category.name}`;
 
-      backButton.style.cssText = `
-            border: none;
-           color: rgb(201 156 66);
-    padding: 40px;
-    font-weight: 700;
-    cursor: pointer;
-    gap: 10px;
-    box-sizing: border-box;
-    margin-top: 3vh;
-    font-family: Copperplate;
-    height: 7vh;
-    font-size: 1.8vh;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: linear-gradient(194deg, rgb(110 69 20), rgba(0, 0, 0, 0.31));
-            border-radius: 10px;`;
 
       filterContainer.prepend(backButton);
 
@@ -1087,24 +1054,6 @@ document.addEventListener("DOMContentLoaded", function () {
              height="24"
               viewBox="0 0 24 24"
               ><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>  ${farm.name}`;
-      backButton.style.cssText = `
-            border: none;
-           color: rgb(201 156 66);
-    padding: 40px;
-    font-weight: 700;
-    cursor: pointer;
-    gap: 10px;
-    box-sizing: border-box;
-    margin-top: 3vh;
-    font-family: Copperplate;
-    height: 7vh;
-    font-size: 1.8vh;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: linear-gradient(194deg, rgb(110 69 20), rgba(0, 0, 0, 0.31));
-                        border-radius: 10px;`;
 
       filterContainer.prepend(backButton);
     }
@@ -1205,11 +1154,22 @@ document.addEventListener("DOMContentLoaded", function () {
       const hasPromo = category.products?.some(discounted)
         || category.farms?.some(farm => farm.products?.some(discounted));
 
-      card.innerHTML = `
-                <img src="${category.image}" alt="${category.name}">
-                ${hasPromo ? '<span class="category-promo">PROMO</span>' : ""}
-              
-            `;
+      const image = document.createElement("img");
+      image.alt = category.name;
+      image.addEventListener("error", () => {
+        const label = document.createElement("span");
+        label.className = "category-label";
+        label.textContent = category.name;
+        image.replaceWith(label);
+      }, { once: true });
+      image.src = category.image;
+      card.appendChild(image);
+      if (hasPromo) {
+        const badge = document.createElement("span");
+        badge.className = "category-promo";
+        badge.textContent = "PROMO";
+        card.appendChild(badge);
+      }
       productListContainer.appendChild(card);
     });
   }
@@ -1730,9 +1690,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
           updateCartButtonsVariant(this);
 
-          if (window.Telegram.WebApp.HapticFeedback) {
-            window.Telegram.WebApp.HapticFeedback.selectionChanged();
-          }
+          tg?.HapticFeedback?.selectionChanged?.();
         });
       });
     }
@@ -1939,7 +1897,7 @@ document.addEventListener("DOMContentLoaded", function () {
     qualityFilter.innerHTML = qualities
       .map(
         (q) =>
-          `<option value="${q}">${q === "all" ? "SELECTION DU CHEF" : q}</option>`,
+          `<option value="${q}">${q === "all" ? "Sélection du chef" : q}</option>`,
       )
       .join("");
 
@@ -2023,7 +1981,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
     renderCart();
-    tg.HapticFeedback?.notificationOccurred?.("success");
+    tg?.HapticFeedback?.notificationOccurred?.("success");
     showNotification(pack ? "✓ Pack ajouté" : "✅ Produit ajouté au panier !");
   }
   // updateQuantity (inchangé)
@@ -2137,7 +2095,7 @@ document.addEventListener("DOMContentLoaded", function () {
       navigator.clipboard.writeText(text).then(
         () => {
           showNotification("✅ Commande copiée ! Colle-la dans le chat.");
-          tg.HapticFeedback.notificationOccurred("success");
+          tg?.HapticFeedback?.notificationOccurred?.("success");
         },
         (err) => {
           showNotification("❌ Erreur en copiant le message");
@@ -2154,7 +2112,7 @@ document.addEventListener("DOMContentLoaded", function () {
       try {
         document.execCommand("copy");
         showNotification("✅ Commande copiée ! Colle-la dans le chat.");
-        tg.HapticFeedback.notificationOccurred("success");
+        tg?.HapticFeedback?.notificationOccurred?.("success");
       } catch (err) {
         showNotification("❌ Erreur en copiant le message");
       }
@@ -2183,18 +2141,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
     modal.style.display = "flex";
     modalImg.src = imgElement.src;
-    tg.BackButton.show(); // Affiche le bouton retour natif
+    tg?.BackButton?.show(); // Affiche le bouton retour natif
 
     // Clic pour fermer
     modal.onclick = function () {
       modal.style.display = "none";
-      tg.BackButton.hide(); // Cache le bouton retour
+      tg?.BackButton?.hide(); // Cache le bouton retour
     };
 
     // Gestion du bouton retour physique/natif Telegram
-    tg.onEvent("backButtonClicked", function () {
+    tg?.onEvent("backButtonClicked", function () {
       modal.style.display = "none";
-      tg.BackButton.hide();
+      tg?.BackButton?.hide();
     });
   };
   // --- GESTION DES ÉVÉNEMENTS ---
@@ -2357,11 +2315,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (validPromoCodes[code]) {
         appliedPromo = code;
-        tg.HapticFeedback.notificationOccurred("success");
+        tg?.HapticFeedback?.notificationOccurred?.("success");
         showNotification("✅ Code promo appliqué !");
       } else {
         appliedPromo = null; // Reset au cas où
-        tg.HapticFeedback.notificationOccurred("error");
+        tg?.HapticFeedback?.notificationOccurred?.("error");
         showNotification("❌ Code promo invalide.");
       }
       renderConfirmation(); // Met à jour la page de confirmation
@@ -2470,7 +2428,8 @@ document.addEventListener("DOMContentLoaded", function () {
       const whatsappUrl = `https://wa.me/${myPhoneNumber}?text=${encodedMessage}`;
 
       // 5. On ouvre WhatsApp
-      tg.openLink(whatsappUrl);
+      if (tg) tg.openLink(whatsappUrl);
+      else window.location.href = whatsappUrl;
     }
   });
 

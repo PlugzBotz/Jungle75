@@ -4,233 +4,314 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#031810">
     <title>Jungle Farm</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
+        /* Couleurs Jungle Farm · Réveillon 2027 */
         :root {
-            /* Palette de couleurs */
-            --background-color: #06170b;
-            --secondary-bg-color: #102e18;
-            --tertiary-bg-color: #194926;
-            --text-color: #ffffff;
-            --hint-color: #bbd5b1;
-            --accent-color: #9df63a;
-            --green-color: #8bf439;
-            --red-color: #ff3b30;
+            --background-color: #031810;
+            --secondary-bg-color: #0c3025;
+            --tertiary-bg-color: #1c4937;
+            --text-color: #fffaf0;
+            --hint-color: #c4d7c8;
+            --accent-color: #ffda8b;
+            --green-color: #9af4c5;
+            --red-color: #ff534d;
+            --gold: #ffda8b;
+            --edge: 1px solid #e7be6d70;
+            --foil: linear-gradient(112deg, #edb75d 0%, #ffdf97 25%, #fff0bd 47%, #f8d284 72%, #ebb556);
+            --panel: linear-gradient(142deg, #124535f7, #06241cee 90%);
+            --serif: Georgia, 'Times New Roman', serif;
+            --sans: Roboto, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
         }
-
         body {
-            font-family: 'Roboto', sans-serif;
+            font-family: var(--sans);
             background-color: var(--background-color);
             color: var(--text-color);
-            margin: 0;
-            padding: 0;
+            margin: 0 0 calc(82px + env(safe-area-inset-bottom));
             overscroll-behavior-y: none;
-            /* FOND D'ÉCRAN */
-            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('Fondecran.png');
+            background-image: linear-gradient(#02140cd1, #021a1296 42%, #02140dd6), url('Fondecran.png');
             background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
             background-attachment: fixed;
-            margin-bottom: 8vh;
         }
-
-        /* --- Barre de chargement --- */
-        .progress-container {
-            width: 100%;
-            background-color: var(--tertiary-bg-color);
-            border-radius: 10px;
-            margin-top: 20px;
-            height: 6px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .progress-bar {
-            width: 0%;
-            height: 100%;
-            background: linear-gradient(90deg, #000000, #a7f433);
-            border-radius: 10px;
-            transition: width 2.5s cubic-bezier(0.25, 1, 0.5, 1);
-            box-shadow: 0 0 10px rgba(149, 243, 47, 0.5);
-        }
-
-        /* --- Structure générale des pages --- */
+        button, input, select {font-family: inherit}
+        :focus-visible {outline: 2px solid #fff3bb; outline-offset: 3px}
         .page {
             display: none;
             flex-direction: column;
             min-height: 100vh;
             box-sizing: border-box;
         }
-
-        .page.active {
-            display: flex;
-        }
-
+        .page.active {display: flex}
         .page-header {
-            padding: 2vh;
+            padding: 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: linear-gradient(360deg, #122b160f, #2b7215b0);
+            background: linear-gradient(115deg, #103d30, #051e17);
+            border-bottom: var(--edge);
         }
-
         .page-header .title {
             font-size: 1.2rem;
             font-weight: 700;
-            font-family: Optima, sans-serif;
+            text-align: center;
+            color: var(--gold);
         }
-
-        .close-button,
-        .back-button {
+        .close-button, .back-button {
             background: none;
             border: none;
-            color: var(--hint-color);
-            font-size: 1.5rem;
+            color: var(--gold);
+            font-size: 1.7rem;
             cursor: pointer;
+            min-width: 40px;
+        }
+        .page-content {flex-grow: 1; padding: 1.5vh}
+
+        /* Le même ciel est réutilisé sans requête réseau. */
+        .sky {
+            position: absolute;
+            pointer-events: none;
+            width: 100%;
+            height: auto;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            z-index: -1;
+        }
+        .signature {
+            color: #ffdf98;
+            font: 700 11px/1.25 var(--sans);
+            text-transform: uppercase;
+            letter-spacing: .3em;
+            padding-left: .3em;
+        }
+        .spark-rule {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            color: var(--gold);
+            line-height: 1;
+        }
+        .spark-rule::before, .spark-rule::after {
+            content: "";
+            height: 1px;
+            width: 27%;
+            background: linear-gradient(90deg, transparent, #e2b55a);
+        }
+        .spark-rule::after {transform: scaleX(-1)}
+        @media (prefers-reduced-motion: no-preference) {
+            .firework {
+                transform-origin: center;
+                transform-box: fill-box;
+                animation: bloom 4.8s ease-out infinite;
+            }
+            .glint {animation: glimmer 3s ease-in-out infinite}
+            .late {animation-delay: -2.2s}
+        }
+        @keyframes bloom {
+            0%, 100% {opacity: .3; transform: scale(.64)}
+            24%, 48% {opacity: 1; transform: scale(1)}
+            84% {opacity: .22; transform: scale(1.09)}
+        }
+        @keyframes glimmer {
+            0%, 100% {opacity: .25}
+            45% {opacity: 1}
         }
 
-        .page-content {
-            flex-grow: 1;
-            padding: 1.5vh;
-        }
-
-        /* --- Écran de chargement --- */
+        /* Chargement */
         #page-loader {
             justify-content: center;
             align-items: center;
             text-align: center;
-            background-color: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(10px);
+            background: radial-gradient(ellipse at 50% 42%, #0c4734, #031810 70%);
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             z-index: 100;
+            min-height: 0;
+            transition: opacity .4s ease;
         }
-
         #page-loader .loader-box {
-            background: #17431b82;
-            padding: 30px;
-            border-radius: 20px;
-            border:1px solid #c8992c;
-            width: 70%;
-        }
-
-        #page-loader img {
-            width: 80px;
-            height: 80px;
-            border-radius: 15px;
-            margin-bottom: 20px;
-        }
-
-        #page-loader .app-name {
-            font-size: 1.5rem;
-            font-weight: 700;
-            font-family: Verdana, sans-serif;
-        }
-
-        #page-loader .loading-text {
-            color: var(--hint-color);
-            margin-top: 10px;
-            font-family: American Typewriter, serif;
-        }
-
-        /* --- Page d'accueil --- */
-        .top-marquee {
-                background: linear-gradient(180deg, #0f4511ba, #31842194);
-    color: #ffda48;
-            padding: 8px 0;
-            overflow: hidden;
-            font-weight: 500;
-            white-space: nowrap;
-        }
-
-        .marquee-content {
-            display: inline-block;
-            animation: marquee 19s linear infinite;
-        }
-
-        .marquee-content span {
-            display: inline-block;
-            padding-right: 200px;
-            white-space: nowrap;
-            font-size: 11px;
-        }
-
-        @keyframes marquee {
-            0% {
-                transform: translateX(100vw);
-            }
-
-            100% {
-                transform: translateX(-100%);
-            }
-        }
-
-        #page-home .home-header {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            padding: 10px 15px;
-            background: linear-gradient(#245b16b8, transparent);
+            width: min(94%, 440px);
+            padding: 22px 0;
             position: relative;
-            height: 9vh;
+            isolation: isolate;
+        }
+        #page-loader .sky {top: 36%}
+        #page-loader img, .home-logo {
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 1px solid #f5cb79;
+            box-shadow: 0 0 0 4px #061f17, 0 0 0 5px #f7cc765e, 0 5px 25px #0007;
+        }
+        #page-loader img {width: clamp(72px, 13vh, 105px)}
+        .logo-initials {
+            display: inline-grid;
+            place-items: center;
+            background: var(--panel);
+            font: bold 24px/1 var(--serif);
+            color: var(--gold);
+            border-radius: 50%;
+            border: var(--edge);
+            aspect-ratio: 1;
+        }
+        #page-loader .logo-initials {width: 85px; font-size: 36px}
+        .category-card .category-label {
+            display: grid;
+            place-content: center;
+            text-align: center;
+            aspect-ratio: 16 / 9;
+            font: bold clamp(20px, 5.2vw, 28px)/1.2 var(--serif);
+            color: #ffe6af;
+            border: var(--edge);
+            border-radius: 20px;
+            background: radial-gradient(ellipse at 50% 140%, #266d45, transparent 70%), var(--panel);
+        }
+        #page-loader .app-name, .home-name {
+            color: #ffebba;
+            font: bold clamp(30px, 9.5vw, 42px)/1.12 var(--serif);
+            letter-spacing: -.05em;
+            text-shadow: 0 2px 6px #001a10;
+        }
+        #page-loader .app-name {margin: 22px 0 10px}
+        .progress-container {
+            width: 56%;
+            background-color: #ffffff21;
+            border-radius: 6px;
+            margin: 27px auto 0;
+            height: 4px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: var(--foil);
+            border-radius: inherit;
+            transition: width 2.5s cubic-bezier(.25, 1, .5, 1);
         }
 
-        .home-logo {
-            position: absolute;
-            left: 50%;
-            top: 40%;
-            transform: translate(-50%, -50%);
-            height: 12vh;
-            border-radius: 20%;
-            box-shadow: 0px 0px 10px 2px #ffda48;
+        /* En-tête de la boutique */
+        .top-marquee {
+            background: var(--foil);
+            color: #102b1c;
+            overflow: hidden;
+            display: flex;
+            text-transform: uppercase;
+            font: 700 10.5px/1 var(--sans);
+            letter-spacing: .105em;
+            padding: 8px 0;
         }
-
+        .marquee-content, .marquee-content span {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            min-width: 100%;
+        }
+        .marquee-content {animation: marquee 23s linear infinite}
+        .marquee-content span {
+            white-space: nowrap;
+            min-width: clamp(430px, 100vw, 640px);
+            justify-content: space-around;
+        }
+        .marquee-content i {font-size: 14px; font-style: normal}
+        @keyframes marquee {to {transform: translateX(-50%)}}
+        #page-home .home-header {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            box-sizing: border-box;
+            padding: 0 clamp(16px, 5vw, 25px);
+            position: relative;
+            height: clamp(98px, 27vw, 126px);
+            overflow: hidden;
+            isolation: isolate;
+            background: radial-gradient(ellipse at 50% 0%, #11614299, transparent 75%);
+        }
+        #page-home .sky {opacity: .74}
+        .home-logo {width: clamp(42px, 13vw, 70px); margin-left: 3px}
+        .home-name {text-align: center}
+        .home-name .spark-rule {
+            font: 700 15px/1 var(--sans);
+            letter-spacing: .3em;
+            margin-top: 7px;
+        }
         #page-home .cart-button {
-            background: var(--tertiary-bg-color);
-            border: none;
-            border-radius: 20%;
-            width: 40px;
-            height: 40px;
-            color: white;
+            justify-self: end;
+            display: grid;
+            place-items: center;
+            background: #09281fec;
+            border: var(--edge);
+            border-radius: 50%;
+            width: 46px;
+            height: 46px;
+            color: var(--gold);
             position: relative;
             cursor: pointer;
+        }
+
+        /* Filtres */
+        #page-home {width: min(100%, 640px); margin-inline: auto}
+        #page-home .filters {
+            padding: 6px 16px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .filter-input-wrapper, .filter-select-wrapper, .back-to-categories-btn, .back-to-farms-btn {
+            position: relative;
             display: flex;
             align-items: center;
-            justify-content: center;
-            box-shadow: 0px 0px 10px 2px #ffda48;
+            background: var(--panel);
+            border-radius: 14px;
+            border: var(--edge);
+            color: var(--gold);
         }
-
-        /* --- Filtres --- */
-        #quality-filter {
-            font-family: Copperplate;
-            height: 7vh;
-            font-size: 1.8vh;
+        .back-to-categories-btn, .back-to-farms-btn {
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .filter-input-wrapper input, .filter-select-wrapper select {
+            box-sizing: border-box;
             width: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(45deg, black, transparent);
-            border-radius: 10px;
+            min-width: 0;
+            padding: 14px 40px 14px 46px;
+            border: none;
+            background: transparent;
+            color: var(--text-color);
+            font-size: 16px;
+            appearance: none;
+            -webkit-appearance: none;
+            border-radius: inherit;
+            text-overflow: ellipsis;
         }
-
-        #quality-filter option {
-            text-align: center;
+        #quality-filter {font-weight: 700; text-align: center; text-align-last: center}
+        .filter-select-wrapper select option {background: var(--secondary-bg-color)}
+        .filter-input-wrapper input::placeholder {color: var(--hint-color)}
+        .filter-select-wrapper::after {
+            content: "";
+            position: absolute;
+            right: 19px;
+            width: 7px;
+            height: 7px;
+            border: solid var(--gold);
+            border-width: 0 2px 2px 0;
+            transform: translateY(-2px) rotate(45deg);
+            pointer-events: none;
         }
-
-        select#farm-filter {
-            display: block !important;
-            width: 100%;
-        }
-
-        .filter-select-wrapper::after #farm-filer {
-            display: none;
+        .filter-input-wrapper svg, .filter-select-wrapper svg {
+            position: absolute;
+            left: 16px;
+            pointer-events: none;
         }
 
         /* --- Cartes & Grilles --- */
@@ -245,7 +326,7 @@
             position: absolute;
             z-index: 1;
             top: 0;
-            right: calc(2.5% - 12px);
+            right: -4px;
             transform: translateY(-42%) rotate(5deg);
             padding: 8px 14px;
             border: 1.5px solid #fff5b0;
@@ -278,109 +359,48 @@
         }
 
         .category-card img {
-            width: 95%;
-            height: 25vh;
-            object-fit: cover;
-            border-radius: 20px;
-            margin: auto;
+            box-sizing: border-box;
             display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border: var(--edge);
+            border-radius: 20px;
+            box-shadow: 0 8px 20px #0005;
+            background: var(--panel);
         }
 
         .cart-button .cart-count {
             position: absolute;
-            top: -5px;
-            right: -5px;
-            background: rgb(255, 215, 54);
-            color: #000000;
+            top: -4px;
+            right: -4px;
+            background: var(--foil);
+            color: #031810;
             border-radius: 50%;
-            font-size: 0.7rem;
-            width: 18px;
-            height: 18px;
+            font-size: .75rem;
+            width: 20px;
+            height: 20px;
             display: flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
             font-weight: 700;
         }
-
-        #page-home .filters {
-            padding: 15px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .filter-input-wrapper,
-        .filter-select-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
-            background: var(--secondary-bg-color);
-            border-radius: 10px;
-            margin-top: 3vh;
-            justify-content: center;
-        }
-
-        .filter-select-wrapper::after {
-            content: '▾';
-            position: absolute;
-            right: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            pointer-events: none;
-        }
-
-        .filter-input-wrapper input,
-        .filter-select-wrapper select {
-            padding-top: 15px;
-            padding-bottom: 15px;
-            padding-left: 50px;
-            padding-right: 40px;
-            border: none;
-            background: transparent;
-            color: var(--text-color);
-            font-size: 1rem;
-            appearance: none;
-            -webkit-appearance: none;
-            border-radius: 0;
-            line-height: normal;
-            height: auto;
-            position: relative;
-            z-index: 1;
-            width: 100%;
-        }
-
-        .filter-input-wrapper input::placeholder {
-            color: var(--hint-color);
-            opacity: 1;
-        }
-
-        .filter-input-wrapper svg,
-        .filter-select-wrapper svg {
-            position: absolute;
-            left: 3vh;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--hint-color);
-            margin-right: 3.5vh;
-            z-index: 2;
-        }
-
         .product-grid {
             display: grid;
-            grid-template-columns: repeat(1, 1fr);
-            gap: 25px;
-            padding: 0 15px 80px 15px;
-            margin-top: 3vh;
+            grid-template-columns: 1fr;
+            gap: 20px 12px;
+            padding: 18px 16px 20px;
         }
-
         .product-card {
-            background: linear-gradient(145deg, #286126, #0b2910);
-    border: 1px solid #71bc28;
-            border-radius: 15px;
+            min-width: 0;
+            background: var(--panel);
+            border: var(--edge);
+            border-radius: 17px;
             overflow: hidden;
             cursor: pointer;
             position: relative;
-            color: #f8ffe9;
+            color: var(--text-color);
+            box-shadow: 0 7px 18px #0004;
         }
 
         .card-badge {
@@ -409,38 +429,27 @@
         }
 
         .product-card img {
+            display: block;
             width: 100%;
-            height: 120px;
+            height: clamp(110px, 33vw, 190px);
             object-fit: cover;
         }
-
-        .product-card .info {
-            padding: 10px;
-        }
-
+        .product-card .info {padding: 10px; text-align: center}
         .product-card .name {
-            font-weight: 500;
-            justify-content: center;
-            display: flex;
-            align-items: center;
-            height: 6vh;
-            text-align: center;
-            font-family: Marker Felt, fantasy;
-            font-size: 20px;
+            font-weight: 700;
+            min-height: 2.4em;
+            line-height: 1.2;
+            font-size: clamp(15px, 4vw, 18px);
+            overflow-wrap: anywhere;
         }
-
         .product-card .farm {
-               color: #bbfb71;
-    font-size: 0.8rem;
-    text-align: center;
-    border-bottom: 1px solid #bbfb71;
-            margin-bottom: 5px;
+            color: var(--hint-color);
+            font-size: .8rem;
+            border-bottom: 1px solid #ffd58545;
+            padding-block: 4px 8px;
+            margin-bottom: 8px;
         }
-
-        .product-card .price {
-            text-align: end;
-            font-family: monospace;
-        }
+        .product-card .price {font-weight: 700; color: var(--gold)}
 
         .no-results {
             padding: 20px;
@@ -455,38 +464,34 @@
             bottom: 0;
             left: 0;
             right: 0;
-            display: flex;
-            justify-content: space-around;
-            background: #09250eA1;
-            align-items: center;
-            padding: 10px 0;
             z-index: 50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(8px, 4vw, 36px);
+            background: #041d17f2;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-top: var(--edge);
+            padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
         }
-
         .nav-item {
             display: flex;
             flex-direction: column;
             align-items: center;
-            color: #f5ffc9;
-            text-decoration: none;
-            font-size: 0.7rem;
-            background: #1b451dcc;
-            border-radius: 20px;
-            width: 10vh;
-            padding: 1vh;
-            border: none;
-            box-shadow: 0px 0px 10px 2px #78cb27;
+            color: var(--hint-color);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            border: 1px solid transparent;
+            background: transparent;
+            border-radius: 14px;
+            width: min(28%, 120px);
+            padding: 7px;
             cursor: pointer;
         }
-
-        .nav-item.active {
-            color: #ffda48;
-            background-color: #06260c9c;
-        }
-
-        .nav-item svg {
-            margin-bottom: 5px;
-        }
+        .nav-item.active {color: var(--gold); border: var(--edge); background: #ffd78b10}
+        .nav-item svg {margin-bottom: 5px}
 
         /* --- Page Produit & Détails --- */
         #page-product .product-video {
@@ -499,13 +504,13 @@
 
         /* DETAILS PRODUIT (Optimisé & Fusionné) */
         #page-product .product-details {
-            background: rgba(16, 46, 24, 0.85) !important;
+            background: var(--panel) !important;
             backdrop-filter: blur(10px) !important;
             -webkit-backdrop-filter: blur(10px) !important;
             border-radius: 20px !important;
             padding: 20px !important;
             margin-top: 20px !important;
-            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            border: var(--edge) !important;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -514,15 +519,17 @@
 
         /* Suppression de .product-details-card et utilisation directe */
         .product-details .name {
+            text-align: center;
+            overflow-wrap: anywhere;
             font-size: 1.8rem;
             font-weight: 700;
-            font-family: Marker Felt, fantasy;
+            font-family: var(--serif);
             margin: 0;
         }
 
         .product-details .farm {
             font-size: 1rem;
-            color: #bbfb71;
+            color: var(--gold);
             margin-bottom: 25px;
         }
 
@@ -549,8 +556,8 @@
             justify-content: center;
             align-items: center;
             border-radius: 20px;
-            background: linear-gradient(#2d6722c4, #093210);
-    border: 2px solid #94dd3a;
+            background: #0c362a;
+            border: var(--edge);
             width: 45%;
             height: auto;
             flex-direction: column;
@@ -560,9 +567,10 @@
 
         .box-tarif {
             display: flex;
-            font-size: 25px;
+            font-size: clamp(17px, 5vw, 25px);
             justify-content: space-around;
-            font-family: Impact, fantasy;
+            font-family: var(--sans);
+            font-weight: 700;
             flex-direction: column;
             text-align: center;
             width: 80%;
@@ -582,9 +590,9 @@
 
         .add-to-cart-btn {
                 background: var(--background-color);
-    border: 1px solid #84dd29;
+    border: var(--edge);
     border-radius: 8px;
-    color: #ffda49;
+    color: var(--gold);
             width: 60%;
             height: 35px;
             cursor: pointer;
@@ -595,7 +603,7 @@
 
         .product-description {
             font-size: 0.95rem;
-            color: #ffda48;
+            color: var(--gold);
             margin-top: 15px;
             margin-bottom: 20px;
             line-height: 1.4;
@@ -624,7 +632,8 @@
 
         .cart-item .item-details {
             flex-grow: 1;
-            background-color: #102e18d9;
+            background: var(--panel);
+            min-width: 0; overflow-wrap: anywhere;
             text-align: center;
             display: flex;
             flex-direction: column;
@@ -635,12 +644,12 @@
 
         .cart-item .name {
             font-weight: 500;
-            font-family: cursive;
+            font-family: var(--sans);
             margin: 1vh 0;
         }
 
         .cart-item .price {
-            color: rgb(255, 215, 54);
+            color: var(--gold);
             font-weight: 700;
             margin-bottom: 1vh;
         }
@@ -666,7 +675,8 @@
         }
 
         .cart-summary {
-                background: #275919c4;
+                background: var(--panel);
+            border: var(--edge);
     color: #ffffff;
             padding: 15px;
             border-radius: 10px;
@@ -705,7 +715,7 @@
         }
 
         .main-action-btn {
-                background: linear-gradient(180deg, #d6fb60de, rgb(126 224 34));
+                background: var(--foil);
     color: #000000;
             padding: 15px;
             border-radius: 10px;
@@ -737,7 +747,7 @@
         #notification-toast {
             visibility: hidden;
             min-width: 250px;
-                background-color: #b6ff51ed;
+                background: var(--foil);
     color: var(--background-color);
             text-align: center;
             border-radius: 10px;
@@ -798,12 +808,13 @@
             margin-bottom: 6vh;
             border-radius: 20px;
             margin-top: 2vh;
-            box-shadow: 0px 0px 10px 2px #ffda48;
+            box-shadow: 0 12px 30px #0006;
+            border: var(--edge);
         }
 
         #page-info .contact-card,
         #page-contact .contact-card {
-            background: rgba(16, 46, 24, 0.8);
+            background: var(--panel);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border-radius: 20px;
@@ -811,7 +822,8 @@
             max-width: 400px;
             padding: 20px;
             box-sizing: border-box;
-            box-shadow: 0px 0px 10px 2px #ffda48;
+            box-shadow: 0 12px 30px #0006;
+            border: var(--edge);
             margin-top: 2vh;
         }
 
@@ -900,7 +912,7 @@
             justify-content: flex-end;
             width: 100%;
             background: #000;
-            border: 2px solid #ffda48;
+            border: var(--edge);
             padding: 0;
             cursor: pointer;
             height: 150px;
@@ -1027,7 +1039,7 @@
 
         .payment-btn.active {
             color: var(--text-color);
-            border-color: #a2f437;
+            border-color: var(--gold);
             background-color: var(--tertiary-bg-color);
         }
 
@@ -1054,7 +1066,7 @@
             border: none;
             outline: none;
             padding: 20px;
-                background: linear-gradient(45deg, #154517 0%, #34722c 80%, #0c3f1c 100%, transparent);
+                background: var(--panel);
     background-size: 200% auto;
     color: #ffe055;
     font-family: 'Impact', 'Copperplate', sans-serif;
@@ -1062,7 +1074,8 @@
     text-transform: uppercase;
     letter-spacing: 1px;
     border-radius: 15px;
-    box-shadow: 0 4px 15px rgb(146 248 30 / 47%);
+    box-shadow: 0 4px 15px #0003;
+            border: var(--edge);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -1108,7 +1121,7 @@
 
         .farm-btn-right svg {
             display: block;
-            background-color: #88d929;
+            background: var(--foil);
             height: 3vh;
             width: 3vh;
             border-radius: 5px;
@@ -1116,6 +1129,7 @@
 
         /* --- Galerie, Variantes & Carrousel --- */
         .product-gallery-wrapper {
+            width: 100%;
             display: flex;
             overflow-x: auto;
             scroll-snap-type: x mandatory;
@@ -1357,8 +1371,8 @@
 
         .product-card.full-width {
             grid-column: 1 / -1;
-            background: linear-gradient(145deg, #102e18, #244a13);
-            border: 1px solid #97e53e;
+            background: var(--panel);
+            border: var(--edge);
         }
 
         .product-card.full-width img {
@@ -1378,7 +1392,7 @@
             font-size: 1.5rem;
             text-transform: uppercase;
             letter-spacing: 1px;
-            font-family: Marker Felt, fantasy;
+            font-family: var(--serif);
         }
 
         .subtitle {
@@ -1550,37 +1564,118 @@
 .product-card.unclickable:active {
     transform: none !important;
 }
-#gift {box-sizing:border-box;width:min(366px,92vw);max-height:90vh;padding:34px 22px 24px;text-align:center;color:#fffde7;border:1px solid #fcd85780;border-radius:26px;background:radial-gradient(ellipse at 50% -18%,#3d7818,transparent 65%),#071e0e;box-shadow:0 24px 80px #02110599}
-#gift::backdrop {background:#020d04d9;backdrop-filter:blur(7px)}
-body:has(#gift[open]) {overflow:hidden}
-#gift .gift-logo {
-    display:block;
-    width:clamp(64px,12vh,94px);
-    aspect-ratio:1;
-    object-fit:cover;
-    margin:0 auto 14px;
-    border-radius:50%;
-    border:2px solid #ffda47;
-    box-shadow:0 0 20px #bcff4744;
-}
-#gift h2 {margin:10px 0 0;font:700 12px Roboto,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:#bbff54}
-#gift p {margin:14px auto;font:400 17px/1.45 Roboto,sans-serif;text-wrap:balance}
-#gift strong {display:block;font:italic bold clamp(64px,19vw,84px)/1.08 Georgia,serif;letter-spacing:-.055em;color:#ffdd56}
-#gift small {display:block;margin:16px auto 22px;font-size:14px;color:#d0e7bb}
-#gift button {width:100%;border:0;border-radius:15px;color:#0c2606;background:linear-gradient(110deg,#cdff59,#85ed22);padding:15px;font:bold 16px Roboto,sans-serif;cursor:pointer}
-@media(prefers-reduced-motion:no-preference){
-#gift[open]{animation:giftIn .36s ease-out}
-@keyframes giftIn {from{opacity:0;transform:translateY(16px) scale(.96)}}
-}
+        /* Bienvenue après le chargement */
+        #gift {
+            box-sizing: border-box;
+            width: min(400px, calc(100vw - 28px));
+            max-width: none;
+            max-height: calc(100vh - 32px);
+            max-height: calc(100dvh - 32px);
+            margin: auto;
+            padding: 0;
+            overflow: auto;
+            overscroll-behavior: contain;
+            color: var(--text-color);
+            border: 1px solid #e9c477;
+            border-radius: 26px;
+            text-align: center;
+            background: radial-gradient(ellipse at 50% 26%, #19583f, transparent 57%),
+                        radial-gradient(ellipse at bottom, #0d3a2a, transparent 52%), #041c15;
+            box-shadow: 0 22px 70px #0009, inset 0 0 0 5px #032319, inset 0 0 0 6px #ecc4784a;
+        }
+        #gift::backdrop {
+            background: #00110cbf;
+            -webkit-backdrop-filter: blur(7px);
+            backdrop-filter: blur(7px);
+        }
+        body:has(#gift[open]) {overflow: hidden}
+        #gift form {margin: 0; position: relative}
+        .celebration {position: relative; padding-top: 14px}
+        .celebration svg {display: block; width: 100%; height: auto}
+        .celebration .signature {
+            position: absolute;
+            top: 27%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+        }
+        .greeting {padding: 0 clamp(20px, 6.6vw, 32px) 28px}
+        #gift .spark-rule {font-size: 19px}
+        #gift-title {
+            margin: 14px auto 10px;
+            font: bold clamp(32px, 9.7vw, 40px)/1.14 var(--serif);
+            letter-spacing: -.045em;
+        }
+        #gift-text {
+            margin: 0 auto;
+            font-size: clamp(16px, 4.45vw, 18px);
+            line-height: 1.55;
+            color: #e2f1e7;
+            text-wrap: balance;
+        }
+        #gift-text strong {color: var(--gold); white-space: nowrap}
+        #gift-text b {color: #fff9eb}
+        #gift-wish {
+            color: #ffe0a2;
+            font: italic 21px/1.3 var(--serif);
+            margin: 14px 0 22px;
+        }
+        #gift button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            border: 0;
+        }
+        #gift .gift-enter {
+            width: 100%;
+            gap: 12px;
+            background: var(--foil);
+            color: #07251a;
+            border-radius: 15px;
+            padding: 16px 8px;
+            box-shadow: inset 0 1px 0 #fff6cf, 0 6px 20px #0004;
+            font: 700 16px/1.3 var(--sans);
+        }
+        .gift-enter:active {transform: scale(.98)}
+        #gift .gift-close {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 44px;
+            height: 44px;
+            background: transparent;
+            color: #fff3cf;
+        }
+        .gift-close svg {padding: 5px; background: #04291fbb; border: var(--edge); border-radius: 50%}
+        @media (max-height: 525px) {
+            .celebration {max-width: 260px; margin: auto; padding-top: 8px}
+            #gift-title {font-size: 27px; margin: 5px auto}
+            #gift-text {font-size: 15px; line-height: 1.35}
+            #gift-wish {font-size: 18px; margin: 8px auto 12px}
+            .greeting {padding-bottom: 16px}
+            #gift .gift-enter {padding-block: 12px}
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            #gift[open] {animation: giftIn .36s ease-out}
+            @keyframes giftIn {from {opacity: 0; transform: translateY(14px) scale(.97)}}
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .progress-bar, #page-loader {transition: none}
+            .marquee-content {animation: none; width: 100%; justify-content: center}
+            .marquee-content span {font-size: clamp(8px, 2.4vw, 11px); min-width: 100%}
+            .marquee-content span[aria-hidden] {display: none}
+        }
+
 .sale-line{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 7px;font:700 15px Roboto,sans-serif}
 .sale-line .old-price{margin:0;opacity:1;color:#fff1d2}
-.sale-line .current-price{color:#ffdd56}
-.sale-line em{font:700 10px Roboto,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:#ffdd56;color:#0c2606;padding:3px 6px;border-radius:6px}
+.sale-line .current-price{color:#ffda8b}
+.sale-line em{font:700 10px Roboto,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:#ffda8b;color:#0c2606;padding:3px 6px;border-radius:6px}
 
         /* Pack découverte CBD */
         .discovery-card, .discovery-form, .pack-detail {
-            --gold: #ffdd57;
-            --lime: #b6fa61;
+            --gold: #ffda8b;
+            --lime: #adf8cf;
             color: #f9ffec;
             font-family: Roboto, Arial, sans-serif;
         }
@@ -1590,16 +1685,16 @@ body:has(#gift[open]) {overflow:hidden}
             flex-direction: column;
             justify-content: center;
             align-items: flex-start;
-            width: 95%;
+            width: 100%;
             min-height: clamp(185px, 51vw, 260px);
             padding: clamp(17px, 4.7vw, 35px);
             margin: auto;
-            border: 1px solid #e8c34b;
+            border: 1px solid #e6c068;
             border-radius: 20px;
             box-shadow: inset 0 0 32px #0424129c, 0 8px 26px #0006;
             text-align: left;
-            background: radial-gradient(ellipse at 86% 44%, #598821 0%, transparent 46%),
-                        linear-gradient(114deg, #052310 8%, #164821 66%, #072414);
+            background: radial-gradient(ellipse at 86% 44%, #286949 0%, transparent 48%),
+                        linear-gradient(114deg, #05231a 8%, #124732 66%, #082219);
             overflow: hidden;
         }
         .discovery-card::before {
@@ -1613,7 +1708,7 @@ body:has(#gift[open]) {overflow:hidden}
         .discovery-art {
             position: absolute;
             z-index: -1;
-            width: min(45%, 235px);
+            width: min(42%, 235px);
             top: 46%;
             right: 0;
             transform: translateY(-50%);
@@ -1634,7 +1729,7 @@ body:has(#gift[open]) {overflow:hidden}
         .discovery-label i {width: 4px; height: 4px; border-radius: 50%; background: currentColor}
         .discovery-title {
             margin: 8px 0 10px;
-            font: bold clamp(28px, 8.5vw, 54px)/.95 Georgia, serif;
+            font: bold clamp(26px, 8.2vw, 52px)/.95 var(--serif);
             letter-spacing: -.04em;
             text-shadow: 0 3px 12px #03200f;
         }
@@ -1651,7 +1746,7 @@ body:has(#gift[open]) {overflow:hidden}
             padding: 8px 13px;
             font-size: clamp(11px, 3vw, 15px);
             font-weight: 700;
-            background: linear-gradient(120deg, #d6ff88, #a4ee39);
+            background: var(--foil);
             color: #0c2d0b;
             gap: 7px;
         }
@@ -1941,6 +2036,72 @@ body:has(#gift[open]) {overflow:hidden}
 </div>
     <svg width="0" height="0" style="position:absolute">
         <defs>
+            <!-- Décor de fin d’année partagé par le chargement, l’accueil et la fenêtre de bienvenue. -->
+            <linearGradient id="champagne" x1="0" x2="0.18" y1="0" y2="1">
+                <stop stop-color="#fff5c7"/><stop offset=".24" stop-color="#f8d385"/>
+                <stop offset=".49" stop-color="#fff4c2"/><stop offset=".54" stop-color="#eeb762"/>
+                <stop offset=".83" stop-color="#ca8c36"/><stop offset="1" stop-color="#ffdf91"/>
+            </linearGradient>
+            <radialGradient id="halo">
+                <stop stop-color="#fffce1"/><stop offset=".08" stop-color="#fff6b8" stop-opacity=".85"/>
+                <stop offset=".28" stop-color="#ffce73" stop-opacity=".28"/><stop offset="1" stop-color="#fbbf55" stop-opacity="0"/>
+            </radialGradient>
+            <path id="spark" d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10" fill="#fff3ba"/>
+            <g id="flare">
+                <circle r="18" fill="url(#halo)"/><use href="#spark"/>
+            </g>
+            <g id="rays" stroke="currentColor" stroke-linecap="round" fill="none">
+                <path d="M0-5V-39M0-44V-49M0-54V-55M3-10L10-31M11-34L11.5-35.5M4-7L22-42M24-46L25-48"/>
+                <path d="M4-26L7-45M8-50L8-51M5-5L20-25M22-28L25-32" opacity=".58" stroke-width=".8"/>
+                <path d="M-1-59v.1M15-44v.1M29-54v.1M23-34v.1" stroke-width="2.1"/>
+            </g>
+            <g id="quarter">
+                <use href="#rays"/><use href="#rays" transform="rotate(45) scale(.9)"/>
+            </g>
+            <g id="burst">
+                <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/>
+                <use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+                <circle r="35" fill="url(#halo)"/><use href="#spark" transform="scale(.6)"/>
+            </g>
+            <g id="confetti">
+                <path d="M35 10l2 5m34 7 3-3m13 24 3-6m33-18 2 4m28 11 2-1M8 80l4-1m16 44 2 4m55 10 5 2m25-10 2-3m34 10 3 2" stroke="#f8c679" stroke-width="2.4"/>
+                <path d="M14 25h.2M50 38h.3M55 92h.1M110 42h.2M103 8h.3M159 13h.2M169 39h.2M74 126h.1M11 108h.1M62 149h.3M141 118h.2M132 147h.2M36 143h.2"
+                      stroke-width="2" stroke="#ffe0a6" stroke-linecap="round"/>
+                <use href="#spark" transform="translate(57 16) scale(.5)"/>
+                <use href="#spark" transform="translate(91 55) scale(.48)"/>
+                <use href="#spark" transform="translate(69 109) scale(.65)"/>
+                <use href="#spark" transform="translate(110 142) scale(.4)"/>
+            </g>
+            <symbol id="night-sky" viewBox="0 0 400 160">
+                <g transform="translate(29 63) rotate(-8)" color="#f4c368">
+                    <use class="firework" href="#burst"/>
+                </g>
+                <g transform="translate(366 84) rotate(12) scale(1.12)" color="#ffdc8c">
+                    <use class="firework late" href="#burst"/>
+                </g>
+                <g color="#70d9ac">
+                    <use href="#burst" transform="translate(299 27) scale(.43)"/>
+                    <use href="#burst" transform="translate(28 142) scale(.56)"/>
+                </g>
+                <use href="#confetti"/><use href="#confetti" transform="translate(400 160) scale(-1)"/>
+                <use href="#flare" transform="translate(81 30) scale(.82)"/>
+                <use href="#flare" transform="translate(352 137) scale(.6)"/>
+            </symbol>
+            <path id="year-two" d="M0 74C5 60 17 51 27 38C33 30 35 24 35 16C35 7 31 3 24 3C14 3 9 10 9 13C14 13 17 16 17 20A7.6 7.6 0 0 1 2 20C2 8 13 0 26 0C41 0 51 7 51 19C51 32 41 39 27 49L9 63H36C45 63 48 61 51 51H54L50 76H0Z"/>
+            <g id="year">
+                <use href="#year-two"/>
+                <path fill-rule="evenodd" d="M87 0C105 0 116 16 116 39S105 78 87 78S58 62 58 39S69 0 87 0ZM87 3C77 3 74 16 74 39S77 75 87 75S100 62 100 39S97 3 87 3Z"/>
+                <use href="#year-two" x="121"/>
+                <path d="M183 2H239V5C227 25 216 45 215 65Q214 78 206 78Q198 78 198 69C198 56 216 34 230 15H196Q186 15 183 27H180Z"/>
+            </g>
+            <symbol id="new-year" viewBox="0 0 400 160">
+                <use href="#night-sky" width="400" height="160"/>
+                <use href="#year" x="81" y="58" fill="#91612a" stroke="#39250c" stroke-width="1.5"/>
+                <use href="#year" x="81" y="55" fill="url(#champagne)" stroke="#ffeda9" stroke-width=".8"/>
+                <use class="glint" href="#flare" transform="translate(144 73) scale(1.12)"/>
+                <use class="glint late" href="#flare" transform="translate(249 122) scale(.94)"/>
+                <use href="#spark" transform="translate(314 58) scale(.8)"/>
+            </symbol>
             <symbol id="icon-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
@@ -2032,35 +2193,29 @@ body:has(#gift[open]) {overflow:hidden}
 
     <div id="page-loader" class="page active">
         <div class="loader-box">
-            <img src="LogoReel.png" alt="Logo">
-            <div class="app-name">👑 Jungle Farm 🔱</div>
-            <div class="loading-text">Chargement de Jungle Farm...</div>
-
-            <div class="progress-container">
+            <svg class="sky" viewBox="0 0 400 160" aria-hidden="true"><use href="#night-sky"/></svg>
+            <img src="LogoReel.png" alt="">
+            <div class="app-name">Jungle Farm</div>
+            <div class="signature">Cap sur 2027</div>
+            <div class="progress-container" role="status" aria-label="Chargement de Jungle Farm">
                 <div class="progress-bar" id="myBar"></div>
             </div>
-
         </div>
     </div>
 
     <div id="page-home" class="page">
         <div class="top-marquee">
             <div class="marquee-content">
-                <span> BEST SELECTION 2025/26 🏆 </span>
-                <span>REJOINGNEZ NOS RESEAUX 📲</span>
-                <span> BEST SELECTION 2025/26 🏆 </span>
-                <span>REJOINGNEZ NOS RESEAUX 📲</span>
-                <span> BEST SELECTION 2025/26 🏆 </span>
-                <span>REJOINGNEZ NOS RESEAUX 📲</span>
-                <span> BEST SELECTION 2025/26 🏆 </span>
-                <span>REJOINGNEZ NOS RESEAUX 📲</span>
-
+                <span>Belles fêtes à tous <i>✦</i> Rejoignez nos réseaux <i>✦</i></span>
+                <span aria-hidden="true">Belles fêtes à tous <i>✦</i> Rejoignez nos réseaux <i>✦</i></span>
             </div>
         </div>
         <div class="home-header">
-            <img src="LogoReel.png" alt="Logo" class="home-logo">
-            <button class="cart-button" id="home-cart-button">
-                <svg width="20" height="20">
+            <svg class="sky" viewBox="0 0 400 160" aria-hidden="true"><use href="#night-sky"/></svg>
+            <img src="LogoReel.png" alt="" class="home-logo">
+            <div class="home-name">Jungle Farm<div class="spark-rule">2027</div></div>
+            <button class="cart-button" id="home-cart-button" aria-label="Mon panier">
+                <svg width="22" height="22" viewBox="0 0 24 24">
                     <use href="#icon-cart" />
                 </svg>
                 <span class="cart-count">0</span>
@@ -2069,19 +2224,19 @@ body:has(#gift[open]) {overflow:hidden}
 
         <div class="filters">
             <div class="filter-input-wrapper" style="display:none ;">
-                <svg width="20" height="20">
+                <svg width="20" height="20" viewBox="0 0 24 24">
                     <use href="#icon-search" />
                 </svg>
                 <input type="text" id="search-filter" placeholder="Rechercher un produit...">
             </div>
             <div class="filter-select-wrapper">
-                <svg width="20" height="20">
+                <svg width="20" height="20" viewBox="0 0 24 24">
                     <use href="#icon-quality" />
                 </svg>
                 <select id="quality-filter"></select>
             </div>
             <div class="filter-select-wrapper" style="display:none ;">
-                <!--  <svg width="20" height="20">
+                <!--  <svg width="20" height="20" viewBox="0 0 24 24">
                     <use href="#icon-farm" />
                 </svg> -->
                 <select id="farm-filter"></select>
@@ -2104,22 +2259,22 @@ body:has(#gift[open]) {overflow:hidden}
             <svg class="discovery-art" viewBox="0 0 180 190" aria-hidden="true">
                 <defs>
                     <linearGradient id="box-green" x1="0" y1="0" x2="1" y2="1">
-                        <stop stop-color="#bff855"/><stop offset=".35" stop-color="#60ad29"/><stop offset="1" stop-color="#145626"/>
+                        <stop stop-color="#99ffd0"/><stop offset=".35" stop-color="#20a56d"/><stop offset="1" stop-color="#145626"/>
                     </linearGradient>
                     <linearGradient id="box-gold" x1="0" y1="0" x2=".95" y2=".6">
                         <stop stop-color="#bb6e10"/><stop offset=".32" stop-color="#ffdc58"/><stop offset=".56" stop-color="#fff5a2"/>
-                        <stop offset=".74" stop-color="#ffda40"/><stop offset="1" stop-color="#d6860d"/>
+                        <stop offset=".74" stop-color="#ffce70"/><stop offset="1" stop-color="#d6860d"/>
                     </linearGradient>
                     <path id="box-star" d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10"/>
                 </defs>
                 <g transform="rotate(10 95 92)" stroke-linejoin="round">
-                    <path d="M34 79L97 102V166L34 142Z" fill="url(#box-green)" stroke="#bce868"/>
+                    <path d="M34 79L97 102V166L34 142Z" fill="url(#box-green)" stroke="#77dc9e"/>
                     <path d="M97 102L148 78V141L97 166Z" fill="#144d23" stroke="#6bba42"/>
                     <path d="M58 84L76 93V158L58 151ZM116 89L131 82V149L116 157Z" fill="url(#box-gold)"/>
                     <path d="M34 86L97 110L148 86V96L97 120L34 96Z" fill="#001f0c" opacity=".36"/>
-                    <path d="M27 67L82 45L155 65L97 92Z" fill="#97d947" stroke="#d4ff86"/>
-                    <path d="M27 67L97 92V111L27 85Z" fill="url(#box-green)" stroke="#bef172"/>
-                    <path d="M97 92L155 65V84L97 111Z" fill="#23692a" stroke="#99da55"/>
+                    <path d="M27 67L82 45L155 65L97 92Z" fill="#54c794" stroke="#c3fcd1"/>
+                    <path d="M27 67L97 92V111L27 85Z" fill="url(#box-green)" stroke="#9bf5b5"/>
+                    <path d="M97 92L155 65V84L97 111Z" fill="#105138" stroke="#99da55"/>
                     <path d="M50 58L68 51L136 74V93L118 101V82Z" fill="url(#box-gold)"/>
                     <path d="M54 95V76L111 53L131 58L74 84V103Z" fill="url(#box-gold)" stroke="#ffe46b"/>
                     <path d="M90 62C48 65 29 44 45 29C60 15 85 43 90 62ZM92 62C99 21 128 11 133 32C136 50 116 57 92 62Z" fill="#b07515" stroke="#ffde55" stroke-width="2"/>
@@ -2302,22 +2457,22 @@ body:has(#gift[open]) {overflow:hidden}
     </div>
 
 
-    <div class="bottom-nav">
+    <div class="bottom-nav" role="navigation" aria-label="Menu principal">
         <button id="nav-menu" data-page="page-home" class="nav-item active">
-            <svg width="20" height="20">
+            <svg width="20" height="20" viewBox="0 0 24 24">
                 <use href="#icon-home" />
             </svg>
             <p style="
             margin: inherit;"> HOME </p>
         </button>
         <button id="nav-info" data-page="page-info" class="nav-item">
-            <svg width="20" height="20">
+            <svg width="20" height="20" viewBox="0 0 24 24">
                 <use href="#icon-info" />
             </svg>
             <p style="margin: inherit;"> INFO </p>
         </button>
         <button id="nav-contact" data-page="page-contact" class="nav-item">
-            <svg width="20" height="20">
+            <svg width="20" height="20" viewBox="0 0 24 24">
                 <use href="#icon-link" />
             </svg>
             <p style="
@@ -2334,15 +2489,30 @@ body:has(#gift[open]) {overflow:hidden}
         </button>
     </div>
 
-    <dialog id="gift" aria-labelledby="gift-title" aria-describedby="gift-text gift-rule">
-        <img class="gift-logo" src="LogoReel.png" alt="Jungle Farm">
-        <h2 id="gift-title">Ton cadeau</h2>
-        <p id="gift-text">Pour toute commande de plus de <b>200&nbsp;€</b>, on t’offre <strong>50&nbsp;€</strong> de produits.</p>
-        <small id="gift-rule">Offre non cumulable.</small>
-        <form method="dialog"><button>Découvrir la boutique</button></form>
+    <dialog id="gift" aria-labelledby="gift-title" aria-describedby="gift-text gift-wish">
+        <form method="dialog">
+            <div class="celebration">
+                <div class="signature">Jungle Farm</div>
+                <svg viewBox="0 0 400 160" aria-label="2027" role="img"><use href="#new-year"/></svg>
+            </div>
+            <div class="greeting">
+                <div class="spark-rule" aria-hidden="true">✦</div>
+                <h2 id="gift-title">Salut, ça va&nbsp;?</h2>
+                <p id="gift-text">Pour toute commande de <strong>plus de 100&nbsp;€</strong>, on t’offre <b>un paquet de feuilles</b> et <b>un briquet</b>&nbsp;!</p>
+                <p id="gift-wish">Passe de belles fêtes&nbsp;!</p>
+                <button class="gift-enter" type="submit" autofocus>Découvrir la boutique
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 12H21M14 5L21 12L14 19"/>
+                    </svg>
+                </button>
+            </div>
+            <button type="submit" class="gift-close" aria-label="Fermer">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5L19 19M19 5L5 19"/></svg>
+            </button>
+        </form>
     </dialog>
     <div id="notification-toast"></div>
-    <script src="script.js"></script>
+    <script src="script.js?v=jungle-2027"></script>
 </body>
 
 </html>
