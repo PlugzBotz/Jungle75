@@ -404,6 +404,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
       products: [
         {
+          id: "Chocolate",
+          flag: "🇲🇦",
+          name: "Chocolate 🍫",
+          farm: "EARTH WOLF 🐺",
+          packCBD: "Frozen",
+          promoEligible: true,
+          type: "FROZEN",
+          image: "ProductFR.png",
+          video: "VideoTH.mp4",
+          description:
+            "🍫❄️ CHOCOLATE ❄️🍫\n\n🐺 EARTH WOLF 🇲🇦\n\nUne référence de la collection Frozen à l’univers gourmand, inspirée de la richesse du cacao et de la douceur des desserts chocolatés. Une identité qui évoque le chocolat noir, les noisettes torréfiées et la rondeur du praliné. 🍫🌰\n\n👃 Univers aromatique\n\n🍫 Chocolat noir intense\n🌰 Noisettes grillées\n☕ Notes de café torréfié\n🍦 Douceur vanillée\n🪵 Nuances boisées et terreuses\n\n❄️ Informations produit\n\n🐺 Farm : EARTH WOLF\n🇲🇦 Origine : Maroc\n🧊 Collection : Frozen\n\n✨ Une inspiration chocolatée entre gourmandise, douceur et caractère, qui rappelle les créations d’un artisan chocolatier. 🍫🐺❄️",
+          tarifs: [
+            { weight: "50G", oldPrice: 450, price: 300 },
+            { weight: "100G", oldPrice: 850, price: 500 },
+            { weight: "200G", oldPrice: 1550, price: 900 },
+          ],
+        },
+        {
           id: "Tropical Hashish",
           flag: "🇲🇦",
           name: "Tropical Hashish 🌴",
