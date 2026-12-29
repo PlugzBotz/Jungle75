@@ -264,6 +264,45 @@
             flex-direction: column;
             gap: 9px;
         }
+        /* Raccourci des fêtes, au-dessus de Sélection du chef */
+        #frozen-deal:not([hidden]) {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            border: 1px solid #ffe7b0;
+            border-radius: 17px;
+            text-align: left;
+            color: #06291d;
+            background: var(--foil);
+            box-shadow: inset 0 0 0 3px #fff3cc55, 0 5px 16px #0004;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #frozen-deal:active {transform: scale(.99)}
+        .frozen-emblem {
+            padding: 10px;
+            border-radius: 50%;
+            background: var(--panel);
+            color: #ffe4a3;
+            box-shadow: 0 0 0 2px #fff1c1, 0 2px 6px #62410050;
+        }
+        .frozen-copy {font: 400 14px/1.35 var(--sans); text-wrap: pretty}
+        .frozen-copy strong {
+            display: block;
+            margin-bottom: 4px;
+            font: bold clamp(18px, 5vw, 23px)/1.1 var(--serif);
+            letter-spacing: -.025em;
+        }
+        .frozen-copy b {white-space: nowrap}
+        .frozen-arrow {justify-self: end}
+        @media (max-width: 375px) {
+            #frozen-deal:not([hidden]) {padding: 12px 10px; gap: 8px}
+            .frozen-emblem {padding: 6px; width: 21px; height: 21px}
+            .frozen-copy {font-size: 13px}
+            .frozen-arrow {width: 18px}
+        }
         .filter-input-wrapper, .filter-select-wrapper, .back-to-categories-btn, .back-to-farms-btn {
             position: relative;
             display: flex;
@@ -2229,6 +2268,22 @@
                 </svg>
                 <input type="text" id="search-filter" placeholder="Rechercher un produit...">
             </div>
+            <button type="button" id="frozen-deal" hidden aria-controls="page-product">
+                <svg class="frozen-emblem" width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"
+                     fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path id="frozen-branch" d="M14 1v26M10 4l4 4 4-4M10 24l4-4 4 4"/>
+                    <use href="#frozen-branch" transform="rotate(60 14 14)"/>
+                    <use href="#frozen-branch" transform="rotate(120 14 14)"/>
+                </svg>
+                <span class="frozen-copy">
+                    <strong>Frozen Tropical Hashish</strong>
+                    Termine l’année en beauté avec nos promos jusqu’au <b>31 décembre inclus</b>&nbsp;!
+                </span>
+                <svg class="frozen-arrow" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 12h17m-7-7 7 7-7 7"/>
+                </svg>
+            </button>
             <div class="filter-select-wrapper">
                 <svg width="20" height="20" viewBox="0 0 24 24">
                     <use href="#icon-quality" />
@@ -2512,7 +2567,7 @@
         </form>
     </dialog>
     <div id="notification-toast"></div>
-    <script src="script.js?v=jungle-2027"></script>
+    <script src="script.js?v=jungle-frozen-20261231"></script>
 </body>
 
 </html>

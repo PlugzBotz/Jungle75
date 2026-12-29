@@ -197,6 +197,41 @@ document.addEventListener("DOMContentLoaded", function () {
       image: "CategDouble.png", // Ton image de catégorie Weed
 
       products: [
+         {
+          id: "XPress Lemon Barado🍋✨",
+          flag: "🇲🇦",
+          name: "XPress Lemon Barado🍋✨",
+          farm: "Hkushcoffee 2k27👑",
+          promoEligible: true,
+          type: "Royal Static Premium 👑🧤",
+          image: "ProductXPL.jpg",
+          video: "VideoXPL.mp4",
+          description:   "Royal Static Premium 👑🧤 \n Non curée ⚠️",
+          tarifs: [
+            { weight: "5G", price: 90.0 },
+            { weight: "10G", price: 170.0 },
+            { weight: "20G", price: 320.0 },
+            { weight: "50G", price: 650.0 },
+            { weight: "100G", price: 1250.0},
+          ],
+        },
+         {
+          id: "Cayenne Sherbet⛽️🍦",
+          flag: "🇲🇦",
+          name: "Cayenne Sherbet⛽️🍦",
+          farm: "Hkushcoffee 2k27👑",
+          promoEligible: true,
+          type: "Royal Static Premium 👑🧤",
+          image: "ProductCYS.jpg",
+          video: "VideoCYS.mp4",
+          description:   "Royal Static Premium 👑🧤 \n Non curée ⚠️",
+          tarifs: [
+            { weight: "5G", oldPrice: 80, price: 70 },
+            { weight: "10G", oldPrice: 150, price: 130 },
+            { weight: "25G", oldPrice: 400, price: 280 },
+            { weight: "50G", oldPrice: 650, price: 500 },
+          ],
+        },
        /*  {
           id: "Slapz 💥⛽️",
           flag: "🇲🇦",
@@ -368,6 +403,43 @@ document.addEventListener("DOMContentLoaded", function () {
       image: "CategFrozen.png", // Ton image de catégorie Weed
 
       products: [
+        {
+          id: "Tropical Hashish",
+          flag: "🇲🇦",
+          name: "Tropical Hashish 🌴",
+          farm: "EARTH WOLF 🐺",
+          packCBD: "Frozen",
+          promoEligible: true,
+          type: "FROZEN",
+          image: "ProductTH.png",
+          video: "VideoTH.mp4",
+          description:
+            "🌴❄️ TROPICAL HASHISH ❄️🌴\n\n🐺 EARTH WOLF 🇲🇦\n\nUne référence de la gamme Frozen à l’univers tropical, inspirée des fruits exotiques et des saveurs estivales. Une identité aromatique qui évoque les îles et la douceur des fruits mûrs. 🏝️🍹\n\n👃 Univers aromatique\n\n🥭 Mangue tropicale\n🍍 Ananas sucré\n🍑 Fruits jaunes\n🍋 Fraîcheur citronnée\n🌿 Nuances végétales\n\n❄️ Informations produit\n\n🐺 Farm : EARTH WOLF\n🇲🇦 Origine : Maroc\n🧊 Collection : Frozen\n\n🌴 Une identité exotique et fruitée aux couleurs des tropiques. 🥭🍍☀️",
+          tarifs: [
+            { weight: "50G", oldPrice: 450, price: 300 },
+            { weight: "100G", oldPrice: 850, price: 500 },
+            { weight: "200G", oldPrice: 1550, price: 900 },
+          ],
+        },
+        {
+          id: "Le grappe fruit",
+          flag: "🇲🇦",
+          name: "Le grappe fruit 🍹",
+          farm: "HKUSHCOFFEE ☕",
+          packCBD: "Frozen",
+          promoEligible: true,
+          type: "FROZEN",
+          image: "ProductLGF.jpg",
+          video: "VideoLGF.mp4",
+          description:
+            "🍹❄️ LE GRAPPE FRUIT ❄️🍹\n\n☕ HKUSHCOFFEE 🇲🇦\n\n⚠️ ATTENTION : TEXTURE ENCORE GLACY, AFFINAGE NON TERMINÉ ⚠️\n\nUne référence Frozen inspirée de la fraîcheur des agrumes et du caractère acidulé du pamplemousse rose. Un univers fruité qui rappelle les cocktails d’agrumes frais. 🍊🍋\n\n👃 Univers aromatique\n\n🍊 Pamplemousse rose\n🍋 Zeste de citron\n🍬 Douceur fruitée\n🌸 Nuances florales\n🌿 Fond végétal\n\n❄️ Informations produit\n\n☕ Farm : HKUSHCOFFEE\n🇲🇦 Origine : Maroc\n🧊 Collection : Frozen\n🔍 État actuel : Glacy\n⏳ Affinage en cours\n\n⚠️ La texture du produit est susceptible d’évoluer, son affinage n’étant pas encore entièrement terminé. 🍹❄️",
+          tarifs: [
+            { weight: "5G", price: 60 },
+            { weight: "10G", price: 110 },
+              { weight: "20G", price: 210.0 },
+              { weight: "50G", price: 450.0 },
+          ],
+        },
         {
           id: "Permanant maker🍬🇺🇸",
           flag: "🇲🇦",
@@ -640,7 +712,7 @@ document.addEventListener("DOMContentLoaded", function () {
         },
       ],
     },
-    {
+     {
       id: "EXTRA",
       name: "EXTRA 🔞",
       type: "EXTRA",
@@ -922,6 +994,39 @@ document.addEventListener("DOMContentLoaded", function () {
     return undefined; // Non trouvé
   }
 
+  // Le 31 décembre est inclus, jusqu'à minuit à Paris. Seul le raccourci expire.
+  const frozenDeal = document.getElementById("frozen-deal");
+  const frozenProduct = getProductById("Tropical Hashish");
+  const frozenDeadline = Date.parse("2027-01-01T00:00:00+01:00");
+  let returnToDeal = false;
+
+  function updateFrozenDeal() {
+    if (!frozenDeal) return;
+    frozenDeal.hidden = currentView !== "categories"
+      || Date.now() >= frozenDeadline
+      || !frozenProduct?.tarifs?.some(salePrice);
+  }
+
+  if (frozenDeal) {
+    // Au retour d'une mini-app mise en veille, vérifier aussi la date avant le clic.
+    document.addEventListener("visibilitychange", updateFrozenDeal);
+    const remaining = frozenDeadline - Date.now();
+    if (remaining > 0) setTimeout(updateFrozenDeal, remaining);
+
+    frozenDeal.addEventListener("click", () => {
+      updateFrozenDeal();
+      if (frozenDeal.hidden) return;
+      renderProductPage(frozenProduct.id);
+      returnToDeal = true;
+      const heading = document.querySelector("#product-details-content .tarifs-title");
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: "start" });
+      }
+    });
+  }
+
   // --- NAVIGATION ---
   function showPage(pageId) {
     // 👇 AJOUT STRATÉGIQUE : Coupe toutes les vidéos instantanément au changement de page
@@ -933,6 +1038,14 @@ document.addEventListener("DOMContentLoaded", function () {
     const page = document.getElementById(pageId);
     if (page) {
       page.classList.add("active");
+    }
+    if (returnToDeal) {
+      returnToDeal = false;
+      if (pageId === "page-home") {
+        updateFrozenDeal();
+        window.scrollTo(0, 0);
+        if (!frozenDeal.hidden) frozenDeal.focus({ preventScroll: true });
+      }
     }
 
     // --- GESTION AUTOMATIQUE DES BOUTONS NAV ---
@@ -966,6 +1079,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // --- MODIFIÉ : renderHomePage ---
 
   function renderHomePage() {
+    updateFrozenDeal();
     // Toujours afficher le conteneur principal des filtres
     filterContainer.style.display = "flex";
 
