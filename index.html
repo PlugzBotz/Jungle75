@@ -275,18 +275,19 @@
             border-radius: 17px;
             text-align: left;
             color: #06291d;
-            background: var(--foil);
-            box-shadow: inset 0 0 0 3px #fff3cc55, 0 5px 16px #0004;
+            background: radial-gradient(ellipse at 10% 12%, #ffffcf72, transparent 40%), var(--foil);
+            box-shadow: inset 0 0 0 3px #fff3cc55, inset 0 0 0 4px #7f520828, 0 5px 16px #0004;
             cursor: pointer;
             -webkit-tap-highlight-color: transparent;
         }
         #frozen-deal:active {transform: scale(.99)}
         .frozen-emblem {
-            padding: 10px;
+            padding: 4px;
             border-radius: 50%;
             background: var(--panel);
             color: #ffe4a3;
-            box-shadow: 0 0 0 2px #fff1c1, 0 2px 6px #62410050;
+            box-shadow: inset 0 0 0 2px #05261a, inset 0 0 0 3px #f4d284bf,
+                        0 0 0 1px #fff1c1, 0 3px 6px #62410050;
         }
         .frozen-copy {font: 400 14px/1.35 var(--sans); text-wrap: pretty}
         .frozen-copy strong {
@@ -299,7 +300,7 @@
         .frozen-arrow {justify-self: end}
         @media (max-width: 375px) {
             #frozen-deal:not([hidden]) {padding: 12px 10px; gap: 8px}
-            .frozen-emblem {padding: 6px; width: 21px; height: 21px}
+            .frozen-emblem {width: 28px; height: 28px}
             .frozen-copy {font-size: 13px}
             .frozen-arrow {width: 18px}
         }
@@ -1711,47 +1712,144 @@
 .sale-line .current-price{color:#ffda8b}
 .sale-line em{font:700 10px Roboto,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:#ffda8b;color:#0c2606;padding:3px 6px;border-radius:6px}
 
-        /* Pack découverte CBD */
+        /* Promotions du 31 */
+        #promo31-tools:not([hidden]) {display: grid; gap: 12px}
+        #promo31-back {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 6px 0;
+            min-height: 44px;
+            color: var(--gold);
+            text-align: left;
+            font: bold clamp(22px, 6vw, 29px)/1.1 var(--serif);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+        #promo31-back small {margin-left: auto; font: 500 12px/1.3 var(--sans); color: var(--hint-color)}
+        #promo31-tabs {display: flex; flex-wrap: wrap; gap: 6px}
+        #promo31-tabs button {
+            flex: 1 0 auto;
+            padding: 10px 6px;
+            border-radius: 12px;
+            border: var(--edge);
+            color: var(--text-color);
+            background: #0b3127;
+            font-weight: 700;
+            font-size: clamp(11px, 3.2vw, 14px);
+            cursor: pointer;
+        }
+        #promo31-tabs button[aria-pressed="true"] {background: var(--foil); color: #042415}
+        #promo31-tabs button:disabled {opacity: .6; cursor: default}
+        .promo31-product {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            padding: 0;
+        }
+        .promo31-product .info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .promo31-product .farm {margin: auto 0 0; overflow-wrap: anywhere}
+        .promo31-family {
+            color: var(--gold);
+            font: 700 11px/1.2 var(--sans);
+            text-transform: uppercase;
+            letter-spacing: .14em;
+        }
+        .promo31-product .sale-line em {flex-basis: 100%; margin-bottom: 3px}
+        .promo31-product .sale-line {font-size: clamp(13px, 3.6vw, 16px)}
+        @media (max-width: 360px) {
+            .promo31-product .info {padding: 9px 5px}
+            #promo31-tabs {gap: 4px}
+        }
+        .new-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 5px 7px;
+            border: 1px solid #fff3c6;
+            border-radius: 999px;
+            background: var(--foil);
+            color: #04261a;
+            box-shadow: 0 2px 8px #0005;
+            font: 800 10px/1 var(--sans);
+            letter-spacing: .1em;
+            pointer-events: none;
+        }
+        .new-badge::before {
+            content: "";
+            width: 9px;
+            height: 10px;
+            background: currentColor;
+            clip-path: polygon(50% 0, 65% 36%, 100% 50%, 65% 64%, 50% 100%, 35% 64%, 0 50%, 35% 36%);
+        }
+        .product-card .new-badge {position: absolute; z-index: 1; left: 8px; top: 8px}
+        .product-card:not(:has(img)) .new-badge {position: static; align-self: flex-start; margin: 8px 0 0 8px}
+        #product-page-title .new-badge {margin-left: 7px; vertical-align: middle}
+
+        /* Les deux packs partagent la première rangée de la boutique. */
+        .pack-shelf {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(9px, 2.8vw, 14px);
+        }
+        .pack-shelf > :only-child {grid-column: 1 / -1}
         .discovery-card, .discovery-form, .pack-detail {
             --gold: #ffda8b;
             --lime: #adf8cf;
             color: #f9ffec;
-            font-family: Roboto, Arial, sans-serif;
+            font-family: var(--sans);
         }
         .discovery-card {
+            --tint: #ffdf97;
+            --accent: var(--foil);
+            --pad: clamp(11px, 3.5vw, 21px);
             isolation: isolate;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: flex-start;
+            min-width: 0;
             width: 100%;
-            min-height: clamp(185px, 51vw, 260px);
-            padding: clamp(17px, 4.7vw, 35px);
-            margin: auto;
-            border: 1px solid #e6c068;
-            border-radius: 20px;
-            box-shadow: inset 0 0 32px #0424129c, 0 8px 26px #0006;
+            padding: var(--pad);
+            border: 1px solid #dfb55d;
+            border-radius: 19px;
+            box-shadow: inset 0 1px 0 #ffffff20, 0 7px 18px #0005;
             text-align: left;
-            background: radial-gradient(ellipse at 86% 44%, #286949 0%, transparent 48%),
-                        linear-gradient(114deg, #05231a 8%, #124732 66%, #082219);
+            background: radial-gradient(ellipse at 82% 10%, #27734c, transparent 53%),
+                        linear-gradient(130deg, #082e21, #061d16);
             overflow: hidden;
         }
-        .discovery-card::before {
-            content: "";
+        .discovery-card.frozen-card {
+            --tint: #acf1ff;
+            --accent: linear-gradient(120deg, #e1fbff, #90dafc);
+            border-color: #87cfe7;
+            background: radial-gradient(ellipse at 82% 10%, #166089, transparent 56%),
+                        linear-gradient(140deg, #0d3951, #061a33);
+        }
+        .pack-pattern {
+            pointer-events: none;
             position: absolute;
-            inset: 0;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: auto;
             z-index: -2;
-            background: repeating-radial-gradient(circle at 81% 47%, transparent 0 15px, #e0fe7825 16px, transparent 17px);
-            mask-image: linear-gradient(90deg, transparent 25%, #000);
+            color: var(--tint);
+            opacity: .20;
         }
         .discovery-art {
             position: absolute;
+            width: clamp(58px, 18vw, 98px);
+            height: auto;
+            top: 2px;
+            right: 3px;
             z-index: -1;
-            width: min(42%, 235px);
-            top: 46%;
-            right: 0;
-            transform: translateY(-50%);
-            filter: drop-shadow(0 11px 8px #001c0f88);
+            filter: drop-shadow(0 5px 7px #00172180);
         }
         .discovery-label, .discovery-footer, .discovery-footer span,
         .discovery-overview, .pack-heading, .pack-submit {
@@ -1759,52 +1857,97 @@
             align-items: center;
         }
         .discovery-label {
-            color: var(--lime);
+            color: var(--tint);
             font-weight: 700;
-            letter-spacing: .16em;
-            gap: 9px;
-            font-size: clamp(10px, 2.8vw, 13px);
+            letter-spacing: .07em;
+            border: 1px solid #ffffff36;
+            border-radius: 7px;
+            padding: 4px 7px;
+            background: #04161066;
+            font-size: clamp(11px, 3vw, 14px);
         }
-        .discovery-label i {width: 4px; height: 4px; border-radius: 50%; background: currentColor}
         .discovery-title {
-            margin: 8px 0 10px;
-            font: bold clamp(26px, 8.2vw, 52px)/.95 var(--serif);
-            letter-spacing: -.04em;
+            margin: clamp(17px, 5.7vw, 38px) 0 8px;
+            font: bold clamp(22px, 6.4vw, 36px)/.99 var(--serif);
+            letter-spacing: -.045em;
             text-shadow: 0 3px 12px #03200f;
         }
-        .discovery-title em {color: var(--gold)}
+        .discovery-title em {color: var(--tint)}
         .discovery-caption {
-            font-size: clamp(10.5px, 2.8vw, 16px);
-            color: #f0ffe3;
-            text-shadow: 0 1px 5px #031b0a;
-        }
-        .discovery-footer {gap: 12px; margin-top: 15px}
-        .discovery-footer strong {font-size: clamp(22px, 6vw, 28px); color: var(--gold)}
-        .discovery-footer span {
-            border-radius: 24px;
-            padding: 8px 13px;
+            flex: 1;
             font-size: clamp(11px, 3vw, 15px);
-            font-weight: 700;
-            background: var(--foil);
-            color: #0c2d0b;
-            gap: 7px;
+            line-height: 1.35;
+            color: #edf9f2;
         }
-        .discovery-footer b {font-size: 1.4em; line-height: .9}
+        .discovery-footer {
+            box-sizing: border-box;
+            width: 100%;
+            gap: 5px;
+            justify-content: space-between;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid #ffffff30;
+        }
+        .discovery-footer strong {font-size: clamp(21px, 5.6vw, 27px); color: var(--tint)}
+        .discovery-footer span {
+            border-radius: 50%;
+            height: 29px;
+            width: 29px;
+            justify-content: center;
+            font-size: 19px;
+            font-weight: 700;
+            background: var(--accent);
+            color: #062216;
+            box-shadow: inset 0 1px 0 #ffffffb0, 0 3px 9px #0004;
+        }
+        .discovery-footer svg {width: 17px; height: 17px}
+        .discovery-footer strong {letter-spacing: -.035em; font-variant-numeric: tabular-nums}
+        .discovery-card, #frozen-deal, #promo31-tabs button {touch-action: manipulation}
+        .discovery-card:focus-visible {outline-color: var(--tint)}
         .discovery-card:active {transform: scale(.99)}
         @media (prefers-reduced-motion: no-preference) {
+            .frozen-arrow, .discovery-footer svg {transition: transform .22s ease-out}
+            #frozen-deal:is(:hover, :focus-visible) .frozen-arrow {transform: translateX(3px)}
+            .discovery-card:is(:hover, :focus-visible) .discovery-footer svg {transform: translateX(2px)}
             .discovery-art {transition: transform .3s ease}
-            .discovery-card:is(:hover, :focus-visible) .discovery-art {
-                transform: translateY(-52%) rotate(-5deg);
-            }
+            .discovery-card:is(:hover, :focus-visible) .discovery-art {transform: translateY(-2px) rotate(-6deg)}
+            .frozen-card:is(:hover, :focus-visible) .discovery-art {transform: translateY(-2px) rotate(10deg)}
             .discovery-form {animation: giftIn .24s ease-out}
+        }
+        .pack-shelf > :only-child .discovery-art {width: min(41%, 160px); top: 13%; right: 6%}
+        .pack-shelf > :only-child .discovery-title {margin-top: 12px}
+
+        /* Pour les deux packs, la fiche occupe l'espace entre l'en-tête et le menu. */
+        body:has(#page-product.active .pack-open) {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin-bottom: 0;
+        }
+        #page-product.active:has(.pack-open) {
+            flex: 1 0 auto;
+            min-height: 0;
         }
         #page-product:has(.pack-open) .page-header {padding: 4px 9px}
         #page-product:has(.pack-open) .page-header button {min-width: 44px; min-height: 44px}
-        #page-product:has(.pack-open) .page-content {padding-top: 4px}
+        #page-product:has(.pack-open) .page-content {
+            display: flex;
+            flex-direction: column;
+            flex: 1 0 auto;
+            padding-block: clamp(12px, 2vh, 24px);
+        }
+        #page-product.active:has(.pack-open) ~ .bottom-nav {
+            position: sticky;
+            flex-shrink: 0;
+        }
         #page-product .product-details.pack-open {
             box-sizing: border-box;
+            flex: none;
+            width: 100%;
             max-width: 720px;
-            margin: 0 auto calc(78px + env(safe-area-inset-bottom)) !important;
+            /* Les marges se répartissent à parts égales et s'effacent si la fiche dépasse. */
+            margin: auto !important;
             padding: 0 !important;
             background: #051d0ee8 !important;
             border-color: #9ee05738 !important;
@@ -1813,6 +1956,9 @@
         .discovery-form, .discovery-form * {box-sizing: border-box}
         .discovery-form {--gap: 13px; width: 100%; padding: 0 var(--gap) 13px}
         .discovery-overview {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
             justify-content: space-between;
             margin: 0 calc(-1 * var(--gap));
             padding: 12px 15px;
@@ -1820,7 +1966,8 @@
                         linear-gradient(118deg, #0d3318, #235121);
             border-bottom: 1px solid #a6fa482e;
         }
-        .discovery-overview strong {font: bold 23px/1.1 Georgia, serif}
+        .discovery-overview .sky {opacity: .34; max-width: 470px; left: auto; right: 0}
+        .discovery-overview strong {font: bold 23px/1.1 var(--serif)}
         .discovery-overview small {display: block; color: #d3efbf; margin-top: 4px; font-size: 13px}
         .discovery-overview b {
             color: var(--gold);
@@ -1864,7 +2011,7 @@
             border: 1px solid #85b084;
             border-radius: 6px;
         }
-        #cali-options i {border-radius: 50%}
+        #cali-options input[type="radio"] + .pack-tile i {border-radius: 50%}
         .pack-choice input:disabled {cursor: default}
         .pack-choice input:disabled + span {opacity: .58}
         .pack-choice input:focus-visible + span {outline: 2px solid white; outline-offset: 1px}
@@ -1954,30 +2101,157 @@
         @media (max-width: 365px) {
             .discovery-form {--gap: 9px}
             .pack-tile {padding-inline: 6px}
-            .discovery-art {width: 41%; top: 38%}
             .pack-submit {font-size: 14px}
             .discovery-overview small {font-size: 12px}
             .pack-detail {grid-template-columns: 1fr}
         }
         /* Sur petit écran, la barre suit la fiche pour laisser le dernier choix accessible. */
         @media (max-height: 839px) {
-            body:has(#page-product.active .pack-open) {margin-bottom: 0}
-            #page-product.active:has(.pack-open) {min-height: calc(100dvh - 76px)}
-            #page-product.active .product-details.pack-open {margin-bottom: 2px !important}
             #page-product.active:has(.pack-open) ~ .bottom-nav {
                 position: static;
                 padding-bottom: max(10px, env(safe-area-inset-bottom));
             }
         }
         @media (min-width: 640px) {
-            .discovery-art {right: 7%}
-            #cali-options {grid-template-columns: repeat(4, minmax(0, 1fr))}
+            #cali-options {grid-template-columns: repeat(auto-fit, minmax(125px, 1fr))}
         }
-        @media (min-width: 740px) {
-            #terp-options {grid-template-columns: repeat(5, minmax(0, 1fr))}
-            #terp-options .pack-tile {min-height: 80px; grid-template-columns: 1fr auto; gap: 7px; align-content: space-between}
-            #terp-options .pack-tile strong {grid-column: 1 / -1}
-            #terp-options .pack-tile i {grid-row: 2}
+        /* Offre Frozen */
+        #page-product .product-details.pack-open:has(.frozen-form) {
+            border-color: #84d9ff7d !important;
+            background: #051d2cf7 !important;
+        }
+        .frozen-form .discovery-overview {
+            gap: 12px;
+            background: radial-gradient(ellipse at top right, #16628a, transparent 80%), #092942;
+            border-color: #8adfff40;
+        }
+        .frozen-form .discovery-overview strong {font-size: clamp(19px, 5vw, 24px)}
+        .frozen-form .discovery-overview b, .frozen-form .pack-heading output {color: #b7eeff}
+        .frozen-form .discovery-overview small, .frozen-form p {color: #d3ecf7}
+        .frozen-form section {margin: 18px 0 12px}
+        .frozen-form .pack-heading {flex-wrap: wrap}
+        #frozen-portions {display: grid; gap: 10px; margin-top: 15px}
+        .frozen-portion {
+            display: grid;
+            grid-template-columns: 35px minmax(0, 1fr) 20px;
+            align-items: center;
+            gap: 12px;
+            padding: 13px;
+            color: #ecfaff;
+            background: #0c2d43;
+            border: 1px solid #345b70;
+            border-radius: 15px;
+            position: relative;
+            cursor: pointer;
+        }
+        .frozen-portion:focus-within {outline: 2px solid #afe6ff; outline-offset: 1px}
+        .portion-no {
+            display: grid;
+            place-items: center;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #183e52;
+            font-weight: 700;
+            color: #b9edff;
+        }
+        .frozen-portion.filled {border-color: #80dafd; background: #0d3d55}
+        .filled .portion-no {background: #abe9ff; color: #05293f}
+        .portion-content {min-width: 0}
+        .portion-content small {display: block; font-size: 13px; color: #a6dff5; margin-bottom: 4px; overflow-wrap: anywhere}
+        .frozen-portion > svg {pointer-events: none; color: var(--portion-accent)}
+        .frozen-form {--portion-accent: #adebff}
+        .jungle-form {--portion-accent: var(--gold)}
+        #frozen-progress {display: flex; gap: 5px; margin: 8px 0}
+        #frozen-progress span {
+            flex: 1;
+            height: 4px;
+            border-radius: 4px;
+            background: #e4faff29;
+        }
+        #frozen-progress .chosen {
+            background: var(--portion-accent);
+            box-shadow: 0 0 7px color-mix(in srgb, var(--portion-accent) 25%, transparent);
+        }
+        .frozen-form .pack-status.complete {font-weight: 700; color: var(--portion-accent)}
+        .frozen-form .pack-status.complete::before {content: "✓ "; font-weight: 700}
+        .frozen-form .pack-submit:enabled {
+            color: #03251c;
+            box-shadow: inset 0 1px 0 #fff8, 0 5px 14px #0003;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            #frozen-progress span, .frozen-portion, .portion-no, .pack-tile {
+                transition: background-color .18s, border-color .18s, box-shadow .18s;
+            }
+        }
+        .frozen-portion select {
+            display: block;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            background: transparent;
+            color: inherit;
+            font: 700 16px/1.35 var(--sans);
+            outline: none;
+            border: none;
+            border-radius: 0;
+            text-overflow: ellipsis;
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+        .frozen-portion select:invalid {color: #cce3ea; font-weight: 400}
+        .frozen-portion option, .frozen-portion optgroup {background: #0b2f47; color: white}
+        .frozen-form .pack-submit:not(:disabled) {background: linear-gradient(115deg, #dbf7ff, #95dfff)}
+        .frozen-form .pack-submit:disabled {background: #1d4152; color: #c3dce6}
+        .pack-detail > :only-child {grid-column: 1 / -1}
+        .pack-detail > :only-child b {color: #b6ecff}
+        .pack-item.frozen-item {border-color: #78cfef70; background: #0b2a3ef5}
+        .frozen-item .pack-detail {border-color: #78cfef55}
+        .frozen-item header small, .frozen-item > small {color: #ccedfa}
+        .frozen-item .quantity-selector {background: #19415b}
+        .frozen-item > strong {color: #b6ecff}
+        @media (max-width: 360px) {
+            .frozen-portion {gap: 8px; padding: 10px}
+        }
+        /* Version Jungle du sélecteur, en vert et or */
+        #page-product .product-details.pack-open:has(.jungle-form) {
+            border-color: #dfb55d80 !important;
+            background: #041f17f5 !important;
+        }
+        .jungle-form .discovery-overview {
+            background: radial-gradient(ellipse at 86% 30%, #2b6740, transparent 70%), #0b3728;
+            border-color: #ffd58466;
+        }
+        .jungle-form .discovery-overview strong {font-size: clamp(17px, 4.85vw, 22px)}
+        .jungle-form .discovery-overview b, .jungle-form .pack-heading output {color: var(--gold)}
+        .jungle-form .discovery-overview small, .jungle-form p {color: #cfe7d4}
+        .jungle-form section {margin: 13px 0}
+        .jungle-form #frozen-portions {gap: 7px; margin-top: 9px}
+        .jungle-form .frozen-portion {
+            background: #0c362a;
+            border-color: #356448;
+            padding: 8px 11px;
+            gap: 9px;
+        }
+        .jungle-form .frozen-portion.filled {border-color: #e8c070bf; background: #144331}
+        .jungle-form .portion-no {background: #224936; color: var(--gold)}
+        .jungle-form .filled .portion-no {background: var(--foil); color: #07251a}
+        .jungle-form .portion-content small {margin-bottom: 2px; color: #b6e4cc; font-size: 12px}
+        .jungle-form select:invalid {color: #d3ecd8}
+        .jungle-form select option, .jungle-form select optgroup {background: #0c3025}
+        .jungle-form .pack-submit:not(:disabled) {background: var(--foil)}
+        .jungle-form .pack-submit:disabled {background: #1c4937; color: #c9e6c6}
+        .jungle-form .frozen-portion:focus-within {outline-color: var(--gold)}
+        .jungle-form .pack-tile {min-height: 55px; background: #0c362a; border-color: #356448}
+        .jungle-form input:checked + .pack-tile {background: #144331; border-color: var(--gold)}
+        .cart-item.pack-item:not(.frozen-item) {background: var(--panel); border-color: #dfb55d88}
+        .pack-item:not(.frozen-item) > strong {color: var(--gold)}
+        .pack-item:not(.frozen-item) .pack-detail {border-color: #dfb55d4d}
+        .pack-item .pack-detail div:only-child b {color: #b6ecff}
+        @media (min-width: 640px) {
+            .jungle-form #frozen-portions {grid-template-columns: repeat(2, minmax(0, 1fr))}
+            .jungle-form .frozen-portion:last-child {grid-column: 1 / -1}
         }
     </style>
 </head>
@@ -2086,6 +2360,30 @@
                 <stop offset=".28" stop-color="#ffce73" stop-opacity=".28"/><stop offset="1" stop-color="#fbbf55" stop-opacity="0"/>
             </radialGradient>
             <path id="spark" d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10" fill="#fff3ba"/>
+            <symbol id="pack-arrow" viewBox="0 0 24 24">
+                <path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor"
+                      stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </symbol>
+            <!-- Une palme en filigrane pour Jungle, des facettes pour Frozen. -->
+            <symbol id="palm-lines" viewBox="0 0 180 136">
+                <g fill="none" stroke="currentColor" stroke-width=".85" stroke-linecap="round">
+                    <path d="M192 144Q170 25 51-3"/>
+                    <path d="M185 116Q151 103 131 68Q145 103 185 116Q185 80 197 56"/>
+                    <path d="M179 99Q146 86 120 46Q137 85 179 99Q176 66 191 33"/>
+                    <path d="M170 82Q136 65 106 29Q125 63 170 82Q168 48 190 12Q161 44 170 82"/>
+                    <path d="M159 65Q126 48 90 18Q114 49 159 65Q157 28 181-7Q150 20 159 65"/>
+                    <path d="M145 49Q114 36 73 12Q95 37 145 49Q144 22 161-7Q138 15 145 49"/>
+                    <path d="M130 36Q96 17 58 8Q79 21 130 36Q123 13 135-9Q119 9 130 36"/>
+                    <path d="M113 23Q101 4 101-10Q98 10 113 23M98 15Q79 7 40 4Q68 1 98 15"/>
+                </g>
+            </symbol>
+            <symbol id="ice-lines" viewBox="0 0 180 136">
+                <g fill="none" stroke="currentColor" stroke-width=".75" transform="translate(145 24) rotate(13)">
+                    <path d="M0-83L72-42L72 42L0 83L-72 42L-72-42ZM0-60L52-30L52 30L0 60L-52 30L-52-30Z"/>
+                    <path d="M-72-42L-52 30L0 83L52 30L72-42M-72 42L0 60L72 42M-72 42L-52-30M-72 42L-52 30M0 60V83"/>
+                    <path d="M-99-57L-72 42L0 114L72 42L99-57M-99-57V57L0 114M-99 57L-72 42L-20 99" opacity=".6"/>
+                </g>
+            </symbol>
             <g id="flare">
                 <circle r="18" fill="url(#halo)"/><use href="#spark"/>
             </g>
@@ -2262,22 +2560,36 @@
         </div>
 
         <div class="filters">
+            <div id="promo31-tools" hidden>
+                <button type="button" id="promo31-back" aria-label="Retour aux catégories">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12H4m7-7-7 7 7 7"/>
+                    </svg>
+                    <span>Promos du 31</span>
+                    <small>31 déc. inclus</small>
+                </button>
+                <div id="promo31-tabs" role="group" aria-label="Filtrer les promotions"></div>
+            </div>
             <div class="filter-input-wrapper" style="display:none ;">
                 <svg width="20" height="20" viewBox="0 0 24 24">
                     <use href="#icon-search" />
                 </svg>
                 <input type="text" id="search-filter" placeholder="Rechercher un produit...">
             </div>
-            <button type="button" id="frozen-deal" hidden aria-controls="page-product">
-                <svg class="frozen-emblem" width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"
-                     fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path id="frozen-branch" d="M14 1v26M10 4l4 4 4-4M10 24l4-4 4 4"/>
-                    <use href="#frozen-branch" transform="rotate(60 14 14)"/>
-                    <use href="#frozen-branch" transform="rotate(120 14 14)"/>
+            <button type="button" id="frozen-deal" hidden aria-controls="product-list">
+                <svg class="frozen-emblem" width="38" height="38" viewBox="0 0 44 44" aria-hidden="true">
+                    <g stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none">
+                        <path d="M6 22 21 7h12l4 4v12L22 38a3 3 0 0 1-4 0L6 26a3 3 0 0 1 0-4Z"/>
+                        <circle cx="30" cy="14" r="2.5"/>
+                    </g>
+                    <use href="#spark" transform="translate(19 24) scale(.8)"/>
+                    <use class="glint" href="#spark" transform="translate(26 23) scale(.35)"/>
+                    <use class="glint late" href="#spark" transform="translate(10 11) scale(.45)"/>
                 </svg>
                 <span class="frozen-copy">
-                    <strong>Frozen Tropical Hashish</strong>
-                    Termine l’année en beauté avec nos promos jusqu’au <b>31 décembre inclus</b>&nbsp;!
+                    <strong>Les promos du 31</strong>
+                    Frozen, Static et Cali à prix doux jusqu’au <b>31 décembre inclus</b>&nbsp;!
                 </span>
                 <svg class="frozen-arrow" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2301,15 +2613,25 @@
         </div>
     </div>
 
-    <!-- La carte et la fiche du pack partagent le même visuel, sans image à importer. -->
+    <template id="promo31-info">
+        <span class="info">
+            <span class="promo31-family"></span>
+            <span class="name"></span>
+            <span class="farm"></span>
+            <span class="price"></span>
+        </span>
+    </template>
+
+    <!-- Packs de la boutique -->
     <template id="discovery-card">
         <button type="button" class="category-card discovery-card">
-            <span class="discovery-label"> <i></i> 10 g</span>
-            <span class="discovery-title">Pack<br><em>découverte</em></span>
-            <span class="discovery-caption">5 g de TerpValley + 5 g de Cali</span>
+            <svg class="pack-pattern" viewBox="0 0 180 136" aria-hidden="true"><use href="#palm-lines"/></svg>
+            <span class="discovery-label">15 g</span>
+            <span class="discovery-title">Pack<br><em>Jungle</em></span>
+            <span class="discovery-caption">10&nbsp;g Frozen + 5&nbsp;g Cali</span>
             <span class="discovery-footer">
                 <strong data-pack-price></strong>
-                <span>Composer mon pack <b aria-hidden="true">→</b></span>
+                <span aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#pack-arrow"/></svg></span>
             </span>
             <svg class="discovery-art" viewBox="0 0 180 190" aria-hidden="true">
                 <defs>
@@ -2339,7 +2661,7 @@
                 </g>
                 <g fill="#fff3a4">
                     <use href="#box-star" transform="translate(30 34) scale(.8)"/>
-                    <use href="#box-star" transform="translate(154 28) scale(1.05)"/>
+                    <use class="glint" href="#box-star" transform="translate(154 28) scale(1.05)"/>
                     <use href="#box-star" transform="translate(149 166) scale(.75)"/>
                     <use href="#box-star" transform="translate(14 106) scale(.65)"/>
                 </g>
@@ -2347,34 +2669,88 @@
         </button>
     </template>
 
-    <template id="discovery-sheet">
-        <form class="discovery-form">
+    <template id="frozen-card">
+        <button type="button" class="category-card discovery-card frozen-card">
+            <svg class="pack-pattern" viewBox="0 0 180 136" aria-hidden="true"><use href="#ice-lines"/></svg>
+            <span class="discovery-label">30 g</span>
+            <span class="discovery-title">Offre<br><em>Frozen</em></span>
+            <span class="discovery-caption">3 × 10 g au choix</span>
+            <span class="discovery-footer">
+                <strong data-pack-price></strong>
+                <span aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#pack-arrow"/></svg></span>
+            </span>
+            <svg class="discovery-art" viewBox="0 0 100 100" aria-hidden="true">
+                <defs>
+                    <linearGradient id="ice-light" x1="0" x2="1" y1="0" y2=".6">
+                        <stop stop-color="#57b9ff"/><stop offset=".45" stop-color="#f8ffff"/>
+                        <stop offset=".68" stop-color="#93f3ff"/><stop offset="1" stop-color="#5ca3f9"/>
+                    </linearGradient>
+                    <g id="ice-ray" stroke-linejoin="round" stroke="#ddffff" stroke-width=".7">
+                        <path d="M50 49L47 36L36 27L36 22L47 29L46 17L50 7L54 17L53 29L64 22L64 27L53 36Z" fill="url(#ice-light)"/>
+                        <path d="M50 47V9L54 17L53 29L50 33L53 36Z" fill="#309fe9" stroke="none"/>
+                    </g>
+                </defs>
+                <g transform="rotate(13 50 50)">
+                    <use href="#ice-ray"/><use href="#ice-ray" transform="rotate(60 50 50)"/>
+                    <use href="#ice-ray" transform="rotate(120 50 50)"/><use href="#ice-ray" transform="rotate(180 50 50)"/>
+                    <use href="#ice-ray" transform="rotate(240 50 50)"/><use href="#ice-ray" transform="rotate(300 50 50)"/>
+                    <path d="M50 33L65 41V59L50 67L35 59V41Z" fill="url(#ice-light)" stroke="#d8fbff"/>
+                    <path d="M50 38L60 44L50 50L40 44Z" fill="#fff"/>
+                    <path d="M50 50L60 44V56L50 62Z" fill="#48a3ef"/>
+                </g>
+                <use class="glint late" href="#spark" transform="translate(85 22) scale(.8)"/>
+                <use href="#spark" transform="translate(17 74) scale(.55)"/>
+                <use href="#spark" transform="translate(13 20) scale(.4)"/>
+            </svg>
+        </button>
+    </template>
+
+    <template id="frozen-sheet">
+        <form class="discovery-form frozen-form">
             <div class="discovery-overview">
-                <div><strong>9 variétés · 10 g</strong><small>5 g de TerpValley + 5 g de Cali</small></div>
+                <svg class="sky" viewBox="0 0 400 160" aria-hidden="true"><use href="#night-sky"/></svg>
+                <div><strong id="pack-recipe"></strong><small id="pack-weight"></small></div>
                 <b data-pack-price></b>
             </div>
-            <section aria-labelledby="terp-heading">
+            <section aria-labelledby="frozen-heading">
                 <div class="pack-heading">
-                    <h2 id="terp-heading">TerpValley</h2>
-                    <output id="terp-count">0 / 5</output>
+                    <h2 id="frozen-heading">Frozen</h2>
+                    <output id="frozen-count"></output>
                 </div>
-                <p id="terp-help">Choisis 5 variétés différentes, 1 g de chaque.</p>
-                <div class="pack-options" id="terp-options" role="group" aria-labelledby="terp-heading" aria-describedby="terp-help"></div>
+                <div id="frozen-progress" aria-hidden="true"></div>
+                <p id="frozen-help">Tu peux choisir plusieurs fois la même variété.</p>
+                <div id="frozen-portions"></div>
             </section>
-            <section aria-labelledby="cali-heading">
+            <section id="cali-section" aria-labelledby="cali-heading" hidden>
                 <div class="pack-heading">
-                    <h2 id="cali-heading">Cali</h2>
-                    <output id="cali-count">4 / 5 g</output>
+                    <h2 id="cali-heading">Cali · 5 g</h2>
+                    <output id="cali-count"></output>
                 </div>
-                <p id="cali-help">1 g de chaque Cali. Choisis celle qui passe à <b>2 g</b>.</p>
-                <div class="pack-options" id="cali-options" role="radiogroup" aria-labelledby="cali-heading" aria-describedby="cali-help"></div>
+                <p id="cali-help"></p>
+                <div id="cali-options" class="pack-options" aria-labelledby="cali-heading" aria-describedby="cali-help"></div>
             </section>
             <p class="pack-status" role="status"></p>
             <button type="submit" class="main-action-btn pack-submit" disabled>
-                <svg width="20" height="20" aria-hidden="true"><use href="#icon-cart"></use></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-cart"></use></svg>
                 Ajouter au panier <span data-pack-price></span>
             </button>
         </form>
+    </template>
+
+    <template id="frozen-portion">
+        <label class="frozen-portion">
+            <span class="portion-no" aria-hidden="true"></span>
+            <span class="portion-content">
+                <small><span class="portion-weight"></span> <span class="portion-farm"></span></small>
+                <select required aria-describedby="frozen-help">
+                    <option value="">Choisir une variété</option>
+                </select>
+            </span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true">
+                <path d="M5 9l7 7 7-7"/>
+            </svg>
+        </label>
     </template>
 
     <div id="page-product" class="page">
@@ -2567,7 +2943,7 @@
         </form>
     </dialog>
     <div id="notification-toast"></div>
-    <script src="script.js?v=jungle-frozen-20261231"></script>
+    <script src="script.js?v=jungle-packs-20261230"></script>
 </body>
 
 </html>

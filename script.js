@@ -85,19 +85,38 @@ document.addEventListener("DOMContentLoaded", function () {
   // --- DONNÉES DE L'APPLICATION (PISTACHIOBOT) ---
   const discoveryPack = {
     id: "pack-decouverte",
-    name: "Pack découverte",
+    name: "Pack Jungle",
+    portions: 5,
+    grams: 2,
     type: "Pack",
     promoEligible: false,
-    tarifs: [{ weight: "10 g", price: 100 }],
+    tarifs: [{ weight: "15 g", price: 150 }],
+  };
+
+  const frozenPack = {
+    id: "offre-frozen",
+    name: "Offre Frozen",
+    portions: 3,
+    grams: 10,
+    type: "Pack",
+    promoEligible: false,
+    tarifs: [{ weight: "30 g", price: 200 }],
   };
 
   const appData = [
     {
       id: "PACK_DECOUVERTE",
       name: discoveryPack.name,
-      quality: "🎁 Pack découverte",
+      quality: "🎁 Pack Jungle (découverte)",
       directProductId: discoveryPack.id,
       products: [discoveryPack],
+    },
+    {
+      id: "PACK_FROZEN",
+      name: frozenPack.name,
+      quality: "❄️ Offre Frozen",
+      directProductId: frozenPack.id,
+      products: [frozenPack],
     },
     // ============================================================
     // CATEGORIE 1 : HOLLANDE 🌿
@@ -208,11 +227,10 @@ document.addEventListener("DOMContentLoaded", function () {
           video: "VideoXPL.mp4",
           description:   "Royal Static Premium 👑🧤 \n Non curée ⚠️",
           tarifs: [
-            { weight: "5G", price: 90.0 },
-            { weight: "10G", price: 170.0 },
-            { weight: "20G", price: 320.0 },
-            { weight: "50G", price: 650.0 },
-            { weight: "100G", price: 1250.0},
+            { weight: "5G", oldPrice: 80, price: 70 },
+            { weight: "10G", oldPrice: 150, price: 130 },
+            { weight: "25G", oldPrice: 400, price: 280 },
+            { weight: "50G", oldPrice: 650, price: 500 },
           ],
         },
          {
@@ -355,7 +373,7 @@ document.addEventListener("DOMContentLoaded", function () {
             { weight: "50G", oldPrice: 450, price: 400 },
                     ]
                 }, 
-        {
+       /*  {
           id: "Cherry P ",
           flag: "🇺🇸",
           name: "Cherry P 🍒🇺🇸",
@@ -392,7 +410,7 @@ document.addEventListener("DOMContentLoaded", function () {
             { weight: "25G", oldPrice: 280, price: 220 },
             { weight: "50G", oldPrice: 450, price: 400 },
           ],
-        },
+        }, */
       ],
     },
     {
@@ -416,6 +434,7 @@ document.addEventListener("DOMContentLoaded", function () {
           description:
             "🍫❄️ CHOCOLATE ❄️🍫\n\n🐺 EARTH WOLF 🇲🇦\n\nUne référence de la collection Frozen à l’univers gourmand, inspirée de la richesse du cacao et de la douceur des desserts chocolatés. Une identité qui évoque le chocolat noir, les noisettes torréfiées et la rondeur du praliné. 🍫🌰\n\n👃 Univers aromatique\n\n🍫 Chocolat noir intense\n🌰 Noisettes grillées\n☕ Notes de café torréfié\n🍦 Douceur vanillée\n🪵 Nuances boisées et terreuses\n\n❄️ Informations produit\n\n🐺 Farm : EARTH WOLF\n🇲🇦 Origine : Maroc\n🧊 Collection : Frozen\n\n✨ Une inspiration chocolatée entre gourmandise, douceur et caractère, qui rappelle les créations d’un artisan chocolatier. 🍫🐺❄️",
           tarifs: [
+            { weight: "10G", price: 60 },
             { weight: "50G", oldPrice: 450, price: 300 },
             { weight: "100G", oldPrice: 850, price: 500 },
             { weight: "200G", oldPrice: 1550, price: 900 },
@@ -434,6 +453,7 @@ document.addEventListener("DOMContentLoaded", function () {
           description:
             "🌴❄️ TROPICAL HASHISH ❄️🌴\n\n🐺 EARTH WOLF 🇲🇦\n\nUne référence de la gamme Frozen à l’univers tropical, inspirée des fruits exotiques et des saveurs estivales. Une identité aromatique qui évoque les îles et la douceur des fruits mûrs. 🏝️🍹\n\n👃 Univers aromatique\n\n🥭 Mangue tropicale\n🍍 Ananas sucré\n🍑 Fruits jaunes\n🍋 Fraîcheur citronnée\n🌿 Nuances végétales\n\n❄️ Informations produit\n\n🐺 Farm : EARTH WOLF\n🇲🇦 Origine : Maroc\n🧊 Collection : Frozen\n\n🌴 Une identité exotique et fruitée aux couleurs des tropiques. 🥭🍍☀️",
           tarifs: [
+            { weight: "10G", price: 60 },
             { weight: "50G", oldPrice: 450, price: 300 },
             { weight: "100G", oldPrice: 850, price: 500 },
             { weight: "200G", oldPrice: 1550, price: 900 },
@@ -452,10 +472,10 @@ document.addEventListener("DOMContentLoaded", function () {
           description:
             "🍹❄️ LE GRAPPE FRUIT ❄️🍹\n\n☕ HKUSHCOFFEE 🇲🇦\n\n⚠️ ATTENTION : TEXTURE ENCORE GLACY, AFFINAGE NON TERMINÉ ⚠️\n\nUne référence Frozen inspirée de la fraîcheur des agrumes et du caractère acidulé du pamplemousse rose. Un univers fruité qui rappelle les cocktails d’agrumes frais. 🍊🍋\n\n👃 Univers aromatique\n\n🍊 Pamplemousse rose\n🍋 Zeste de citron\n🍬 Douceur fruitée\n🌸 Nuances florales\n🌿 Fond végétal\n\n❄️ Informations produit\n\n☕ Farm : HKUSHCOFFEE\n🇲🇦 Origine : Maroc\n🧊 Collection : Frozen\n🔍 État actuel : Glacy\n⏳ Affinage en cours\n\n⚠️ La texture du produit est susceptible d’évoluer, son affinage n’étant pas encore entièrement terminé. 🍹❄️",
           tarifs: [
-            { weight: "5G", price: 60 },
-            { weight: "10G", price: 110 },
-              { weight: "20G", price: 210.0 },
-              { weight: "50G", price: 450.0 },
+            { weight: "5G", oldPrice: 80, price: 60 },
+            { weight: "10G", oldPrice: 150, price: 110 },
+            { weight: "20G", oldPrice: 270 ,price: 210.0 },
+            { weight: "50G", oldPrice: 600,price: 450.0 },
           ],
         },
         {
@@ -1012,37 +1032,174 @@ document.addEventListener("DOMContentLoaded", function () {
     return undefined; // Non trouvé
   }
 
-  // Le 31 décembre est inclus, jusqu'à minuit à Paris. Seul le raccourci expire.
-  const frozenDeal = document.getElementById("frozen-deal");
-  const frozenProduct = getProductById("Tropical Hashish");
-  const frozenDeadline = Date.parse("2027-01-01T00:00:00+01:00");
-  let returnToDeal = false;
+  // L'ordre de la liste définit aussi les nouveautés mises en avant dans les promos.
+  const newIds = [
+    "Le grappe fruit", "Chocolate", "Tropical Hashish",
+    "XPress Lemon Barado🍋✨", "Cayenne Sherbet⛽️🍦",
+  ];
 
-  function updateFrozenDeal() {
-    if (!frozenDeal) return;
-    frozenDeal.hidden = currentView !== "categories"
-      || Date.now() >= frozenDeadline
-      || !frozenProduct?.tarifs?.some(salePrice);
+  function addNewBadge(container, product) {
+    if (!newIds.includes(product.id)) return;
+    const badge = document.createElement("span");
+    badge.className = "new-badge";
+    badge.textContent = "NEW";
+    container.appendChild(badge);
   }
 
-  if (frozenDeal) {
-    // Au retour d'une mini-app mise en veille, vérifier aussi la date avant le clic.
-    document.addEventListener("visibilitychange", updateFrozenDeal);
-    const remaining = frozenDeadline - Date.now();
-    if (remaining > 0) setTimeout(updateFrozenDeal, remaining);
+  // La sélection du 31 utilise les produits du catalogue. Aucune copie des prix.
+  const promoEnd = Date.parse("2027-01-01T00:00:00+01:00");
+  const promoBanner = document.getElementById("frozen-deal");
+  const promoTools = document.getElementById("promo31-tools");
+  const promoTabs = document.getElementById("promo31-tabs");
+  const qualitySelect = document.getElementById("quality-filter");
+  const searchInput = document.getElementById("search-filter");
+  const normalPlaceholder = searchInput.placeholder;
+  let promoFamily = "all";
+  let promoOrigin = null;
 
-    frozenDeal.addEventListener("click", () => {
-      updateFrozenDeal();
-      if (frozenDeal.hidden) return;
-      renderProductPage(frozenProduct.id);
-      returnToDeal = true;
-      const heading = document.querySelector("#product-details-content .tarifs-title");
-      if (heading) {
-        heading.tabIndex = -1;
-        heading.focus({ preventScroll: true });
-        heading.scrollIntoView({ block: "start" });
+  function available(item) {
+    return !!item && item.clickable !== false && !item.outOfStock && item.stock !== 0
+      && item.available !== false && item.active !== false && !item.hidden;
+  }
+
+  function availableProducts(category) {
+    if (!available(category)) return [];
+    return [
+      ...(category.products || []),
+      ...(category.farms || []).filter(available).flatMap(farm => farm.products || []),
+    ].filter(available);
+  }
+
+  function hasSale(product) {
+    return Array.isArray(product?.tarifs) && product.tarifs.some(t => available(t) && salePrice(t));
+  }
+
+  function promoProducts() {
+    if (Date.now() >= promoEnd) return [];
+    const families = { FROZEN: "Frozen", STATIC: "Static", WEED: "Cali" };
+    const seen = new Set();
+    const entries = [];
+    for (const category of appData) {
+      for (const product of availableProducts(category)) {
+        if (!hasSale(product) || seen.has(product.id)) continue;
+        seen.add(product.id);
+        const priority = newIds.indexOf(product.id);
+        entries.push({
+          product,
+          family: families[category.id] || category.name,
+          rank: priority < 0 ? newIds.length : priority,
+        });
       }
-    });
+    }
+    return entries.sort((a, b) => a.rank - b.rank);
+  }
+
+  function resetPromoView() {
+    currentView = "categories";
+    currentCategoryId = currentFarmId = promoOrigin = null;
+    promoFamily = "all";
+    currentFilters.searchTerm = searchInput.value = "";
+    currentFilters.farm = "all";
+  }
+
+  function openPromos() {
+    if (!promoProducts().length) {
+      renderHomePage();
+      return;
+    }
+    resetPromoView();
+    currentView = "promos31";
+    renderHomePage();
+    window.scrollTo(0, 0);
+    promoTools.querySelector("button").focus({ preventScroll: true });
+  }
+
+  // Retirer seulement cette rubrique le 1er janvier, même si la mini-app reste ouverte.
+  function syncPromos() {
+    const entries = promoProducts();
+    if (!entries.length && currentView === "promos31") resetPromoView();
+    promoBanner.hidden = currentView !== "categories" || !entries.length;
+    promoTools.hidden = currentView !== "promos31";
+    const option = qualitySelect.querySelector('[value="promos31"]');
+    if (!entries.length) option?.remove();
+    else if (!option && qualitySelect.options.length) {
+      qualitySelect.add(new Option("✦ Promos du 31", "promos31"), 1);
+    }
+    searchInput.placeholder = currentView === "promos31" ? "Rechercher un produit ou une farm…" : normalPlaceholder;
+    return entries;
+  }
+
+  function checkDeadline() {
+    if (Date.now() >= promoEnd && (currentView === "promos31" || !promoBanner.hidden
+      || qualitySelect.querySelector('[value="promos31"]'))) renderHomePage();
+  }
+  function scheduleDeadline() {
+    const remaining = promoEnd - Date.now();
+    if (remaining > 0) setTimeout(scheduleDeadline, Math.min(remaining, 2147483647));
+    else checkDeadline();
+  }
+  promoBanner.addEventListener("click", openPromos);
+  document.addEventListener("visibilitychange", checkDeadline);
+  window.addEventListener("pageshow", checkDeadline);
+  scheduleDeadline();
+
+  document.getElementById("promo31-back").addEventListener("click", () => {
+    resetPromoView();
+    renderHomePage();
+    window.scrollTo(0, 0);
+    if (!promoBanner.hidden) promoBanner.focus({ preventScroll: true });
+  });
+
+  function renderPromos(entries) {
+    searchFilterWrapper.style.display = "flex";
+    qualityFilterWrapper.style.display = farmFilterWrapper.style.display = "none";
+    productListContainer.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
+    const families = [...new Set(entries.map(row => row.family))];
+    if (!families.includes(promoFamily)) promoFamily = "all";
+    const query = currentFilters.searchTerm.trim().toLowerCase();
+    const matches = entries.filter(({ product, family }) =>
+      [product.name, product.type, product.farm, family].join(" ").toLowerCase().includes(query)
+    );
+    promoTabs.replaceChildren();
+    for (const family of ["all", ...families]) {
+      const count = matches.filter(row => family === "all" || row.family === family).length;
+      const tab = document.createElement("button");
+      tab.type = "button";
+      tab.textContent = (family === "all" ? "Tout" : family) + " · " + count;
+      tab.setAttribute("aria-pressed", String(family === promoFamily));
+      tab.disabled = !count && family !== "all";
+      tab.addEventListener("click", () => {
+        promoFamily = family;
+        renderHomePage();
+        promoTabs.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+      });
+      promoTabs.appendChild(tab);
+    }
+    productListContainer.replaceChildren();
+    const visible = matches.filter(row => promoFamily === "all" || row.family === promoFamily);
+    if (!visible.length) {
+      productListContainer.innerHTML = '<p class="no-results">Aucune promo trouvée pour cette recherche.</p>';
+    }
+    for (const { product, family } of visible) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "product-card product-item-card promo31-product";
+      card.dataset.productId = product.id;
+      const image = document.createElement("img");
+      image.alt = "";
+      image.loading = "lazy";
+      image.addEventListener("error", () => image.remove(), { once: true });
+      if (product.image) image.src = product.image;
+      const info = document.getElementById("promo31-info").content.cloneNode(true);
+      info.querySelector(".promo31-family").textContent = family;
+      info.querySelector(".name").textContent = product.name;
+      info.querySelector(".farm").textContent = product.farm || product.type;
+      info.querySelector(".price").innerHTML = cardPrice(product.tarifs.filter(available));
+      if (product.image) card.appendChild(image);
+      addNewBadge(card, product);
+      card.appendChild(info);
+      productListContainer.appendChild(card);
+    }
   }
 
   // --- NAVIGATION ---
@@ -1057,12 +1214,12 @@ document.addEventListener("DOMContentLoaded", function () {
     if (page) {
       page.classList.add("active");
     }
-    if (returnToDeal) {
-      returnToDeal = false;
-      if (pageId === "page-home") {
-        updateFrozenDeal();
-        window.scrollTo(0, 0);
-        if (!frozenDeal.hidden) frozenDeal.focus({ preventScroll: true });
+    if (pageId === "page-home" && promoOrigin) {
+      const { card, top } = promoOrigin;
+      promoOrigin = null;
+      if (currentView === "promos31" && card.isConnected) {
+        window.scrollTo(0, top);
+        card.focus({ preventScroll: true });
       }
     }
 
@@ -1097,7 +1254,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // --- MODIFIÉ : renderHomePage ---
 
   function renderHomePage() {
-    updateFrozenDeal();
+    const deals = syncPromos();
     // Toujours afficher le conteneur principal des filtres
     filterContainer.style.display = "flex";
 
@@ -1110,7 +1267,9 @@ document.addEventListener("DOMContentLoaded", function () {
       filterContainer.querySelector(".back-to-farms-btn");
     if (existingBackBtnFarm) existingBackBtnFarm.remove();
 
-    if (currentView === "categories") {
+    if (currentView === "promos31") {
+      renderPromos(deals);
+    } else if (currentView === "categories") {
       renderCategoryList();
 
       // --- GESTION DES FILTRES (Vue Catégorie) ---
@@ -1270,21 +1429,19 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
+    const packs = filteredCategories.filter(c => c.directProductId === discoveryPack.id || c.directProductId === frozenPack.id);
+    if (packs.length) {
+      const shelf = document.createElement("div");
+      shelf.className = "pack-shelf";
+      packs.forEach(category => shelf.appendChild(packCard(category)));
+      productListContainer.appendChild(shelf);
+    }
     filteredCategories.forEach((category) => {
-      if (category.directProductId === discoveryPack.id) {
-        const card = document.getElementById("discovery-card").content.firstElementChild.cloneNode(true);
-        card.dataset.categoryId = category.id;
-        card.querySelector("[data-pack-price]").textContent = packPriceLabel();
-        productListContainer.appendChild(card);
-        return;
-      }
+      if (packs.includes(category)) return;
       const card = document.createElement("div");
       card.className = "category-card";
       card.dataset.categoryId = category.id;
-      const discounted = product => Array.isArray(product?.tarifs)
-        && product.tarifs.some(tarif => tarif && salePrice(tarif));
-      const hasPromo = category.products?.some(discounted)
-        || category.farms?.some(farm => farm.products?.some(discounted));
+      const hasPromo = availableProducts(category).some(hasSale);
 
       const image = document.createElement("img");
       image.alt = category.name;
@@ -1422,6 +1579,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <div class="price">${cardPrice(product.tarifs)}</div>
             </div>
         `;
+      addNewBadge(card, product);
       productListContainer.appendChild(card);
     });
   }
@@ -1483,109 +1641,181 @@ document.addEventListener("DOMContentLoaded", function () {
                     <div class="price">${cardPrice(product.tarifs)}</div>
                 </div>
             `;
+      addNewBadge(card, product);
       productListContainer.appendChild(card);
     });
   }
 
-  // Seules les références CBD retenues pour ce pack ont le champ packCBD.
-  // Les catégories habituelles, les tarifs au détail et leurs promos restent séparés.
-  function discoveryChoices() {
-    const terps = [];
-    const calis = [];
-    for (const category of appData) {
-      for (const product of category.products || []) {
-        if (!product?.packCBD || product.clickable === false || product.outOfStock) continue;
-        const name = product.name.split(/[\p{Extended_Pictographic}\p{Regional_Indicator}]/u)[0].trim() || product.name;
-        const group = product.packCBD === "Cali" ? calis : terps;
-        if (group.some(choice => choice.name.toLowerCase() === name.toLowerCase())) continue;
-        group.push({ name, kind: product.packCBD });
-      }
-    }
-    return { terps, calis };
+  function packPriceLabel(pack) {
+    return pack.tarifs[0].price.toLocaleString("fr-FR") + " €";
   }
 
-  function packPriceLabel() {
-    return discoveryPack.tarifs[0].price.toLocaleString("fr-FR") + " €";
+  function packCard(category) {
+    const isFrozen = category.directProductId === frozenPack.id;
+    const template = document.getElementById(isFrozen ? "frozen-card" : "discovery-card");
+    const card = template.content.firstElementChild.cloneNode(true);
+    card.dataset.categoryId = category.id;
+    card.querySelector("[data-pack-price]").textContent = packPriceLabel(category.products[0]);
+    return card;
   }
 
-  function renderDiscoverySheet(container) {
-    const view = document.getElementById("discovery-sheet").content.cloneNode(true);
-    container.replaceChildren(view);
+  function startPackSheet(container, templateId, pack) {
+    container.replaceChildren(document.getElementById(templateId).content.cloneNode(true));
     const form = container.querySelector("form");
     const submit = form.querySelector(".pack-submit");
     const status = form.querySelector(".pack-status");
-    const terpCount = form.querySelector("#terp-count");
-    const caliCount = form.querySelector("#cali-count");
-    const terpHelp = form.querySelector("#terp-help");
-    const defaultHelp = terpHelp.textContent;
-    const { terps, calis } = discoveryChoices();
-    form.querySelectorAll("[data-pack-price]").forEach(el => el.textContent = packPriceLabel());
+    form.querySelectorAll("[data-pack-price]").forEach(el => el.textContent = packPriceLabel(pack));
     showPage("page-product");
     window.scrollTo(0, 0);
+    return { form, submit, status };
+  }
 
-    // Ne jamais proposer un pack incomplet si une référence est retirée du menu.
-    if (terps.length < 5 || calis.length !== 4) {
+  function putPackInCart(product, composition) {
+    const tariff = product.tarifs[0];
+    addToCart(product.id, tariff.weight, tariff.price, null, composition);
+    showPage("page-cart");
+    window.scrollTo(0, 0);
+  }
+
+  // Toutes les références actives de la catégorie Frozen, même sans champ packCBD.
+  function frozenChoices(grams) {
+    const category = appData.find(c => c.id === "FROZEN");
+    return availableProducts(category).filter(product => {
+      const tariffs = product.tarifs || [];
+      const portion = tariffs.find(t => t?.weight?.replace(/\s/g, "").toLowerCase() === grams + "g");
+      return portion ? available(portion) : tariffs.some(available);
+    });
+  }
+
+  function caliChoices() {
+    return appData.flatMap(availableProducts).filter(product => product.packCBD === "Cali");
+  }
+
+  // Les 5 g de Cali sont répartis entre les références actives.
+  // Pour deux variétés, chacune reçoit 2 g et le client choisit celle qui reçoit 1 g de plus.
+  function setupCali(form, calis) {
+    const base = Math.floor(5 / calis.length);
+    const extras = 5 % calis.length;
+    const area = form.querySelector("#cali-options");
+    const help = form.querySelector("#cali-help");
+    const count = form.querySelector("#cali-count");
+    help.textContent = extras === 1
+      ? "Choisis la Cali en " + (base + 1) + " g. " +
+          (calis.length === 2 ? "L’autre reste à 2 g." : "Les autres restent à 1 g chacune.")
+      : extras === 0 ? "1 g de chaque Cali." : base === 0
+        ? "Choisis 5 variétés de 1 g."
+        : "Choisis deux Cali en 2 g. La troisième reste à 1 g.";
+    area.setAttribute("role", extras === 1 ? "radiogroup" : "group");
+    const inputs = calis.map(product => {
+      const label = document.createElement("label");
+      label.className = "pack-choice";
+      label.innerHTML = '<input><span class="pack-tile"><strong></strong><small></small><i aria-hidden="true"></i></span>';
+      const input = label.querySelector("input");
+      input.type = extras === 1 ? "radio" : "checkbox";
+      input.name = "cali";
+      input.value = product.id;
+      label.querySelector("strong").textContent = product.name;
+      area.appendChild(label);
+      return input;
+    });
+    return function readCali() {
+      const selected = inputs.filter(input => input.checked).length;
+      const choices = [];
+      inputs.forEach((input, i) => {
+        input.disabled = extras !== 1 && selected >= extras && !input.checked;
+        const grams = base + Number(input.checked);
+        input.parentElement.querySelector("small").textContent = grams + " g";
+        const product = calis[i];
+        if (grams && available(product)) choices.push({ id: product.id, name: product.name, grams });
+      });
+      const grams = choices.reduce((sum, choice) => sum + choice.grams, 0);
+      count.textContent = grams + " / 5 g";
+      return grams === 5 && selected === extras ? choices : null;
+    };
+  }
+
+  // Un même sélecteur pour les deux recettes. Les trois ou cinq portions sont indépendantes.
+  function renderPackSheet(container, pack) {
+    const { form, submit, status } = startPackSheet(container, "frozen-sheet", pack);
+    const jungle = pack === discoveryPack;
+    const { portions, grams } = pack;
+    const frozenTotal = portions * grams;
+    const products = frozenChoices(grams);
+    const calis = jungle ? caliChoices() : [];
+    form.classList.toggle("jungle-form", jungle);
+    form.querySelector("#pack-weight").textContent = pack.tarifs[0].weight + " au total";
+    form.querySelector("#pack-recipe").textContent = jungle ? "10 g Frozen + 5 g Cali" : "3 × 10 g de Frozen";
+    form.querySelector("#frozen-heading").textContent = "Frozen · " + portions + " × " + grams + " g";
+    form.querySelector("#cali-section").hidden = !jungle;
+    if (!products.length || (jungle && calis.length < 2)) {
       form.querySelectorAll("section").forEach(section => section.hidden = true);
-      status.textContent = "Le pack est momentanément indisponible.";
+      status.textContent = "Ce pack est momentanément indisponible.";
       return;
     }
-
-    function addChoices(items, group) {
-      const area = form.querySelector("#" + group + "-options");
-      return items.map(({ name, kind }, index) => {
-        const label = document.createElement("label");
-        label.className = "pack-choice";
-        label.innerHTML = '<input><span class="pack-tile"><strong></strong><small></small><i aria-hidden="true"></i></span>';
-        const input = label.querySelector("input");
-        input.type = group === "terp" ? "checkbox" : "radio";
-        input.name = group;
-        input.value = String(index);
-        label.querySelector("strong").textContent = name;
-        label.querySelector("small").textContent = group === "terp" ? kind + " · 1 g" : "1 g";
-        area.appendChild(label);
-        return input;
-      });
+    const readCali = jungle ? setupCali(form, calis) : null;
+    const counter = form.querySelector("#frozen-count");
+    const progress = form.querySelector("#frozen-progress");
+    const area = form.querySelector("#frozen-portions");
+    const rows = [];
+    const groups = new Map();
+    for (const product of products) {
+      const farm = product.farm || "Autres";
+      if (!groups.has(farm)) groups.set(farm, []);
+      groups.get(farm).push(product);
     }
-    const terpInputs = addChoices(terps, "terp");
-    const caliInputs = addChoices(calis, "cali");
+
+    for (let n = 1; n <= portions; n++) {
+      const row = document.getElementById("frozen-portion").content.firstElementChild.cloneNode(true);
+      row.querySelector(".portion-no").textContent = String(n);
+      row.querySelector(".portion-weight").textContent = grams + " g";
+      const select = row.querySelector("select");
+      select.name = "frozen-" + n;
+      select.setAttribute("aria-label", "Portion " + n + " de " + grams + " g");
+      for (const [farm, items] of groups) {
+        const group = document.createElement("optgroup");
+        group.label = farm;
+        for (const product of items) group.appendChild(new Option(product.name, product.id));
+        select.appendChild(group);
+      }
+      area.appendChild(row);
+      const step = document.createElement("span");
+      progress.appendChild(step);
+      rows.push({ row, select, step, label: row.querySelector(".portion-farm") });
+    }
 
     function refresh() {
-      const count = terpInputs.filter(input => input.checked).length;
-      const doubled = caliInputs.findIndex(input => input.checked);
-      terpCount.textContent = count + " / 5";
-      terpHelp.textContent = count === 5 ? "Décoche une variété pour la remplacer." : defaultHelp;
-      for (const input of terpInputs) input.disabled = count >= 5 && !input.checked;
-      caliInputs.forEach(input => {
-        input.parentElement.querySelector("small").textContent = input.checked ? "2 g" : "1 g";
-      });
-      caliCount.textContent = doubled < 0 ? "4 / 5 g" : "5 / 5 g";
-      submit.disabled = count !== 5 || doubled < 0;
-      if (count < 5) {
-        status.textContent = "Encore " + (5 - count) + " TerpValley à choisir.";
-      } else if (doubled < 0) {
-        status.textContent = "Choisis la Cali que tu veux en 2 g.";
-      } else {
-        status.textContent = "Pack complet · 10 g dont 2 g de " + calis[doubled].name;
+      const active = new Map(frozenChoices(grams).map(product => [product.id, product]));
+      const frozen = [];
+      for (const { row, select, step, label } of rows) {
+        const product = active.get(select.value);
+        if (!product) select.value = "";
+        row.classList.toggle("filled", !!product);
+        step.classList.toggle("chosen", !!product);
+        label.textContent = product?.farm ? "· " + product.farm : "";
+        if (product) {
+          const { id, name, farm } = product;
+          frozen.push({ id, name, farm, grams });
+        }
       }
+      const calis = readCali ? readCali() : [];
+      counter.textContent = (frozen.length * grams) + " / " + frozenTotal + " g";
+      submit.disabled = frozen.length !== portions || !calis;
+      status.classList.toggle("complete", !submit.disabled);
+      const left = portions - frozen.length;
+      status.textContent = left > 0
+        ? (left === 1 ? "Encore une portion" : "Encore " + left + " portions") + " de Frozen à choisir."
+        : !calis ? "Termine ta sélection de Cali." : "Pack complet · " + pack.tarifs[0].weight;
+      return { frozen, calis };
     }
 
     form.addEventListener("change", refresh);
     form.addEventListener("submit", event => {
       event.preventDefault();
       if (submit.disabled || !document.getElementById("page-product").classList.contains("active")) return;
-      // Ordre du catalogue, pour reconnaître deux compositions identiques quel que soit l'ordre des clics.
-      const selected = terps.filter((_, i) => terpInputs[i].checked);
-      const doubled = caliInputs.findIndex(input => input.checked);
-      if (selected.length !== 5 || doubled < 0) return;
-      const pack = {
-        terps: selected.map(choice => ({ ...choice, grams: 1 })),
-        calis: calis.map((choice, i) => ({ ...choice, grams: i === doubled ? 2 : 1 })),
-      };
+      const composition = refresh();
+      if (submit.disabled) return;
       submit.disabled = true;
-      const tariff = discoveryPack.tarifs[0];
-      addToCart(discoveryPack.id, tariff.weight, tariff.price, null, pack);
-      showPage("page-cart");
-      window.scrollTo(0, 0);
+      putPackInCart(pack, composition);
     });
     refresh();
   }
@@ -1600,15 +1830,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Les poids affichés et ceux du message proviennent du même instantané de la composition.
   function packGroups(pack) {
-    return [
-      { title: "TerpValley", choices: pack.terps },
-      { title: "Cali", choices: pack.calis },
-    ];
+    const groups = [{ title: "Frozen", choices: pack.frozen }];
+    if (pack.calis.length) groups.push({ title: "Cali", choices: pack.calis });
+    return groups.map(({ title, choices }) => ({
+      title: title + " · " + choices.reduce((sum, choice) => sum + choice.grams, 0) + " g",
+      choices,
+    }));
   }
 
   function packLine(choice) {
-    const kind = choice.kind === "Cali" ? "" : " (" + choice.kind + ")";
-    return choice.grams + " g · " + choice.name + kind;
+    return choice.grams + " g · " + choice.name + (choice.farm ? " (" + choice.farm + ")" : "");
   }
 
   function renderPackItem(item, index = null) {
@@ -1616,11 +1847,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const details = packGroups(item.pack).map(group => {
       const lines = group.choices.map(choice => {
         const line = packLine(choice).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-        return `<p class="${choice.grams === 2 ? "double" : ""}">${line}</p>`;
+        return `<p class="${choice.grams === 3 ? "double" : ""}">${line}</p>`;
       }).join("");
-      return `<div><b>${group.title} · 5 g</b>${lines}</div>`;
+      return `<div><b>${group.title}</b>${lines}</div>`;
     }).join("");
-    return `<div class="cart-item pack-item">
+    return `<div class="cart-item pack-item${item.productId === frozenPack.id ? " frozen-item" : ""}">
       <header>
         <strong>${confirmation ? (index + 1) + ". " : ""}${item.name}</strong>
         <small>${item.quantity} × ${item.weight} · ${item.unitPrice} € par pack</small>
@@ -1636,12 +1867,15 @@ document.addEventListener("DOMContentLoaded", function () {
     const product = getProductById(productId);
     if (!product) return;
 
-    document.getElementById("product-page-title").innerText = product.name;
+    const pageTitle = document.getElementById("product-page-title");
+    pageTitle.textContent = product.name;
+    addNewBadge(pageTitle, product);
     const detailsContainer = document.getElementById("product-details-content");
     const oldVideo = document.querySelector("#page-product .product-video");
     if (oldVideo) oldVideo.style.display = "none";
-    detailsContainer.classList.toggle("pack-open", product === discoveryPack);
-    if (product === discoveryPack) return renderDiscoverySheet(detailsContainer);
+    const isPack = product === discoveryPack || product === frozenPack;
+    detailsContainer.classList.toggle("pack-open", isPack);
+    if (isPack) return renderPackSheet(detailsContainer, product);
 
     // --- 1. GESTION INTELLIGENTE DES MÉDIAS ---
     let galleryHTML = "";
@@ -2052,6 +2286,11 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     qualityFilter.addEventListener("change", (e) => {
+      if (e.target.value === "promos31") {
+        qualityFilter.value = currentFilters.quality;
+        openPromos();
+        return;
+      }
       currentFilters.quality = e.target.value;
       renderHomePage();
     });
@@ -2083,9 +2322,17 @@ document.addEventListener("DOMContentLoaded", function () {
   // --- LOGIQUE DU PANIER ---
 
   function addToCart(productId, weight, price, variant = null, pack = null) {
-    if (productId === discoveryPack.id && !pack) return;
+    const recipe = productId === discoveryPack.id ? discoveryPack : productId === frozenPack.id ? frozenPack : null;
+    if (recipe && (pack?.frozen?.length !== recipe.portions ||
+        pack.frozen.some(item => item.grams !== recipe.grams) ||
+        pack.calis.reduce((n, item) => n + item.grams, 0) !== (recipe === discoveryPack ? 5 : 0))) return;
+    // L'ordre des portions ne change pas la composition, la répartition des Cali oui.
+    const compositionKey = pack && {
+      frozen: pack.frozen.map(choice => choice.id).sort(),
+      calis: pack.calis.map(choice => [choice.id, choice.grams]),
+    };
     const cartItemId = pack
-      ? productId + "-" + encodeURIComponent(JSON.stringify(pack))
+      ? productId + "-" + encodeURIComponent(JSON.stringify(compositionKey))
       : `${productId}-${weight}-${variant ? variant.replace(/\s+/g, "") : "default"}`;
 
     const existingItem = cart.find((item) => item.id === cartItemId);
@@ -2183,7 +2430,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (item.pack) {
         message += "Composition par pack\n";
         for (const group of packGroups(item.pack)) {
-          message += `*${group.title} · 5 g*\n`;
+          message += `*${group.title}*\n`;
           for (const choice of group.choices) message += "  • " + packLine(choice) + "\n";
         }
       }
@@ -2303,8 +2550,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       if (pageId === "page-home") {
-        currentView = "categories";
-        currentCategoryId = null;
+        resetPromoView();
         // On reset TOUS les filtres
         currentFilters.searchTerm = "";
         currentFilters.quality = "all";
@@ -2416,7 +2662,15 @@ document.addEventListener("DOMContentLoaded", function () {
       if (productCard.classList.contains("unclickable")) {
         return;
       }
+      if (currentView === "promos31") {
+        if (Date.now() >= promoEnd) {
+          renderHomePage();
+          return;
+        }
+        promoOrigin = { card: productCard, top: window.scrollY };
+      }
       renderProductPage(productCard.dataset.productId);
+      window.scrollTo(0, 0);
       return;
     }
 
