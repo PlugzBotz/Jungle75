@@ -702,6 +702,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
       products: [
           {
+          id: "Filtred ",
+          flag: "🇲🇦",
+          name: "Filtred ⚜️",
+          farm: "Frosted genetic 🇲🇦",
+          promoEligible: true,
+          type: "3xFiltre",
+          image: "ProductFT.png",
+          video: "VideoFT.mp4",
+          description:
+                "⚜️🍯 FILTRED 🍯⚜️\n\n❄️ FROSTED GENETIC 🇲🇦\n\nUne référence de la collection 3X Filtré qui s’inspire du savoir-faire traditionnel marocain. Un univers aromatique entre douceur miellée, nuances boisées et caractère résineux, avec une touche gourmande rappelant les épices orientales. 🍯🌿\n\n👃 Univers aromatique\n\n🍯 Douceur de miel ambré\n🌰 Notes de noisettes grillées\n🪵 Nuances boisées et terreuses\n🌶️ Légères touches épicées\n🌿 Fond végétal traditionnel\n\n⚜️ Informations produit\n\n❄️ Farm : Frosted Genetic\n🇲🇦 Origine : Maroc\n💎 Collection : 3X Filtré\n\n✨ Une identité chaleureuse et authentique, inspirée des traditions marocaines et de la richesse des arômes du terroir. Une rencontre entre douceur, gourmandise et caractère. ⚜️🍯🇲🇦",
+          tarifs: [
+            { weight: "5G", price: 50.0 },
+            { weight: "10G", price: 90.0 },
+            { weight: "20G", price: 170.0 },
+            { weight: "50G", price: 350.0 },
+            { weight: "100G", price: 650.0 },
+          ],
+        },
+          {
           id: "Peach Oz ⭐",
           flag: "🇲🇦",
           name: "Peach Oz ⭐",
